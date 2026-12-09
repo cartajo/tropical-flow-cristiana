@@ -1,0 +1,17 @@
+{
+  "name": "Tropical Flow Radio Cristiana",
+  "short_name": "TF Cristiana",
+  "description": "Tropical Flow Radio Cristiana - Alaba, Adora y Escucha",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#090014",
+  "theme_color": "#090014",
+  "icons": [
+    {
+      "src": "Tropical_Flow_Cristiana.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
