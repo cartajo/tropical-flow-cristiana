@@ -105,7 +105,6 @@ body{background:#05020d;min-height:100vh;display:flex;justify-content:center;ali
 .action-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .action-btn{padding:11px 10px;border-radius:14px;border:1px solid rgba(168,85,247,.45);background:rgba(168,85,247,.15);color:#e9d5ff;font-size:11px;font-weight:800;cursor:pointer}
 .action-btn.whatsapp{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.45);color:#a7f3d0}
-/* ARREGLO ANDROID - NO SE VE POR MITAD */
 @media (max-width:480px){body{padding:0 !important;margin:0 !important}.cyber-player-container{width:100% !important;max-width:100% !important;margin:0 !important;border-radius:0 !important;padding:12px 10px !important;border-left:none !important;border-right:none !important}.flip-screen-container{height:auto !important;aspect-ratio:16 / 9 !important}}
 @media (min-width:900px){body{height:100vh;overflow:hidden;display:flex;justify-content:center;align-items:center}.cyber-player-container{transform:scale(0.84,0.63);transform-origin:center center;margin:0 auto}}
 .tf-tunnel-overlay{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 55%,#17245c 0%,#09051f 42%,#020108 100%)}
@@ -196,7 +195,7 @@ body.tf-player-revealed .cyber-player-container{animation:tfPlayerArrival .8s ea
     <span class="volume-number" id="volume-number">85%</span>
   </div>
   <div class="real-eq-panel">
-    <div class="real-eq-heading"><span class="real-eq-title">🎛️ ECUALIZADOR PRO</span><span class="real-eq-badge" id="eq-status-badge">5 BANDAS</span></div>
+    <div class="real-eq-heading"><span class="real-eq-title">🎛️ ECUALIZADOR PRO</span><span class="real-eq-badge" id="eq-status-badge">MODO DIRECTO</span></div>
     <div class="eq-bands">
       <div class="eq-band"><span class="eq-band-name">BASS</span><span class="eq-band-frequency">60Hz</span><div class="eq-slider-wrap"><input type="range" class="eq-slider" id="eq-60" min="-12" max="12" value="0"></div><span class="eq-band-value" id="eq-value-60">0 dB</span></div>
       <div class="eq-band"><span class="eq-band-name">LOW</span><span class="eq-band-frequency">250Hz</span><div class="eq-slider-wrap"><input type="range" class="eq-slider" id="eq-250" min="-12" max="12" value="0"></div><span class="eq-band-value" id="eq-value-250">0 dB</span></div>
@@ -227,10 +226,10 @@ document.getElementById("flip-prev").addEventListener("click",toggleFlip);
 document.getElementById("flip-next").addEventListener("click",toggleFlip);
 const SONIC_HOST="radiostreaming.pro";
 const SONIC_PORT="8354";
-const STREAM_URL=`https://${SONIC_HOST}:${SONIC_PORT}/stream`;
-const STATS_JSON_URL=`https://${SONIC_HOST}/cp/get_info.php?p=${SONIC_PORT}`;
-const ICECAST_STATUS_URL=`https://${SONIC_HOST}:${SONIC_PORT}/status-json.xsl`;
-const SHOUTCAST_STATS_URL=`https://${SONIC_HOST}:${SONIC_PORT}/stats?sid=1&json=1`;
+const STREAM_URL="https://radiostreaming.pro:8354/stream";
+const STATS_JSON_URL="https://radiostreaming.pro/cp/get_info.php?p=8354";
+const ICECAST_STATUS_URL="https://radiostreaming.pro:8354/status-json.xsl";
+const SHOUTCAST_STATS_URL="https://radiostreaming.pro:8354/stats?sid=1&json=1";
 const audioPlayer=document.getElementById("core-audio");
 const masterButton=document.getElementById("master-btn");
 const icon=document.getElementById("icon-svg");
@@ -245,61 +244,57 @@ const historyList=document.getElementById("history-list");
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 let currentSongText="";
 const songHistory=[];
-function addToHistory(song){if(!song||song==="Tropical Flow Radio Cristiana - En Vivo"||song==="Tropical Flow Radio Cristiana") return;if(songHistory[0]===song) return;songHistory.unshift(song);if(songHistory.length>5) songHistory.pop();if(historyList) historyList.innerHTML=songHistory.map(item=>`<li>${item}</li>`).join("");}
+function addToHistory(song){if(!song||song==="Tropical Flow Radio Cristiana - En Vivo"||song==="Tropical Flow Radio Cristiana") return;if(songHistory[0]===song) return;songHistory.unshift(song);if(songHistory.length>5) songHistory.pop();if(historyList) historyList.innerHTML=songHistory.map(item=>"<li>"+item+"</li>").join("");}
 function setSignal(state,label){signalDot.classList.remove("active","connecting","error");if(state) signalDot.classList.add(state);signalText.textContent=label;}
 function setPlayingUI(playing){icon.textContent=playing?"Ⅱ":"▶";waveEq.classList.toggle("playing",playing);trackName.classList.toggle("playing",playing);}
-function firstValidNumber(...v){for(const x of v){if(x!==undefined&&x!==null&&x!==""&&Number.isFinite(Number(x))) return Number(x);}return null;}
-function parseIcecastData(data){if(!data) return null;if(data.contents){try{data=JSON.parse(data.contents);}catch(e){return null;}}let src=data?.icestats?.source;if(Array.isArray(src)) src=src.find(s=>s&&(s.title||s.listeners!==undefined))||src[0];if(!src) return null;const title=(src.title||src.server_name||"").trim();if(!title||title==="Tropical Flow Radio Cristiana"||title==="Tropical Flow Radio Cristiana - En Vivo"||title.toLowerCase()==="unknown"){if(src.listeners!==undefined) return {title:"",listeners:src.listeners,bitrate:src.bitrate,live:true,onlyListeners:true};return null;}return {title:title,listeners:src.listeners,bitrate:src.bitrate,live:true};}
+function firstValidNumber(){for(let i=0;i<arguments.length;i++){let x=arguments[i];if(x!==undefined&&x!==null&&x!==""&&Number.isFinite(Number(x))) return Number(x);}return null;}
+function parseIcecastData(data){if(!data) return null;if(data.contents){try{data=JSON.parse(data.contents);}catch(e){return null;}}let src=data&&data.icestats&&data.icestats.source;if(Array.isArray(src)) src=src.find(function(s){return s&&(s.title||s.listeners!==undefined);})||src[0];if(!src) return null;let title=(src.title||src.server_name||"").trim();if(!title||title==="Tropical Flow Radio Cristiana"||title==="Tropical Flow Radio Cristiana - En Vivo"||title.toLowerCase()==="unknown"){if(src.listeners!==undefined) return {title:"",listeners:src.listeners,bitrate:src.bitrate,live:true,onlyListeners:true};return null;}return {title:title,listeners:src.listeners,bitrate:src.bitrate,live:true};}
 async function fetchSonicStats(){
-  const icecastUrls=[ICECAST_STATUS_URL,"https://api.allorigins.win/raw?url="+encodeURIComponent(ICECAST_STATUS_URL),"https://api.allorigins.win/get?url="+encodeURIComponent(ICECAST_STATUS_URL)];
-  for(const url of icecastUrls){try{const res=await fetch(url,{cache:"no-store"});if(!res.ok) continue;const data=await res.json();const parsed=parseIcecastData(data);if(parsed) return parsed;}catch(e){}}
-  const endpoints=[STATS_JSON_URL+"&t="+Date.now(),"https://api.allorigins.win/raw?url="+encodeURIComponent(STATS_JSON_URL+"&t="+Date.now()),"https://api.allorigins.win/get?url="+encodeURIComponent(STATS_JSON_URL+"&t="+Date.now())];
-  for(const url of endpoints){try{const res=await fetch(url,{cache:"no-store"});if(!res.ok) continue;let data=await res.json();if(data&&data.contents){try{data=JSON.parse(data.contents);}catch(e){continue;}}if(data&&(data.title!==undefined||data.songtitle!==undefined||data.listeners!==undefined||data.currentlisteners!==undefined)) return data;}catch(e){}}
-  try{const res=await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(SHOUTCAST_STATS_URL+"&t="+Date.now()),{cache:"no-store"});if(res.ok){const d=await res.json();if(d&&(d.servertitle||d.songtitle||d.currentlisteners!==undefined)){return {title:d.songtitle||d.servertitle,listeners:d.currentlisteners,bitrate:d.bitrate};}}}catch(e){}
+  let icecastUrls=[ICECAST_STATUS_URL,"https://api.allorigins.win/raw?url="+encodeURIComponent(ICECAST_STATUS_URL),"https://api.allorigins.win/get?url="+encodeURIComponent(ICECAST_STATUS_URL)];
+  for(let u of icecastUrls){try{let res=await fetch(u,{cache:"no-store"});if(!res.ok) continue;let data=await res.json();let parsed=parseIcecastData(data);if(parsed) return parsed;}catch(e){}}
+  let endpoints=[STATS_JSON_URL+"&t="+Date.now(),"https://api.allorigins.win/raw?url="+encodeURIComponent(STATS_JSON_URL+"&t="+Date.now()),"https://api.allorigins.win/get?url="+encodeURIComponent(STATS_JSON_URL+"&t="+Date.now())];
+  for(let u of endpoints){try{let res=await fetch(u,{cache:"no-store"});if(!res.ok) continue;let data=await res.json();if(data&&data.contents){try{data=JSON.parse(data.contents);}catch(e){continue;}}if(data&&(data.title!==undefined||data.songtitle!==undefined||data.listeners!==undefined||data.currentlisteners!==undefined)) return data;}catch(e){}}
+  try{let res=await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(SHOUTCAST_STATS_URL+"&t="+Date.now()),{cache:"no-store"});if(res.ok){let d=await res.json();if(d&&(d.servertitle||d.songtitle||d.currentlisteners!==undefined)){return {title:d.songtitle||d.servertitle,listeners:d.currentlisteners,bitrate:d.bitrate};}}}catch(e){}
   return null;
 }
-async function updateStationInfo(){const stats=await fetchSonicStats();if(!stats){if(!currentSongText) trackName.textContent="Tropical Flow Radio Cristiana - En Vivo";listenerCount.textContent="En línea";return;}const newTitle=(stats.title||stats.songtitle||stats.servertitle||"").trim();if(newTitle&&newTitle!=="Tropical Flow Radio Cristiana"&&newTitle!=="Tropical Flow Radio Cristiana - En Vivo"){if(currentSongText&&currentSongText!==newTitle) addToHistory(currentSongText);currentSongText=newTitle;trackName.textContent=newTitle;}else if(!currentSongText&&!stats.onlyListeners){trackName.textContent="Tropical Flow Radio Cristiana - En Vivo";}const listeners=firstValidNumber(stats.listeners,stats.currentlisteners,stats.ulistener);listenerCount.textContent=listeners!==null?`${listeners} oyente${listeners===1?"":"s"}`:"En línea";if(stats.bitrate) qualityStatus.textContent=`${stats.bitrate} Kbps`;}
+async function updateStationInfo(){let stats=await fetchSonicStats();if(!stats){if(!currentSongText) trackName.textContent="Tropical Flow Radio Cristiana - En Vivo";listenerCount.textContent="En línea";return;}let newTitle=(stats.title||stats.songtitle||stats.servertitle||"").trim();if(newTitle&&newTitle!=="Tropical Flow Radio Cristiana"&&newTitle!=="Tropical Flow Radio Cristiana - En Vivo"){if(currentSongText&&currentSongText!==newTitle) addToHistory(currentSongText);currentSongText=newTitle;trackName.textContent=newTitle;}else if(!currentSongText&&!stats.onlyListeners){trackName.textContent="Tropical Flow Radio Cristiana - En Vivo";}let listeners=firstValidNumber(stats.listeners,stats.currentlisteners,stats.ulistener);listenerCount.textContent=listeners!==null?listeners+" oyente"+(listeners===1?"":"s"):"En línea";if(stats.bitrate) qualityStatus.textContent=stats.bitrate+" Kbps";}
 updateStationInfo();
 let metadataTimer=setInterval(updateStationInfo,8000);
 let audioContext=null,sourceNode=null,filters=[],masterGain=null,audioGraphReady=false,graphFailed=false;
 let keepStreamPlaying=false,userPausedStream=false,resumeTimer=null,resumeAttempts=0;
 const EQ_BANDS=[{id:"eq-60",valueId:"eq-value-60",frequency:60,type:"lowshelf"},{id:"eq-250",valueId:"eq-value-250",frequency:250,type:"peaking"},{id:"eq-1000",valueId:"eq-value-1000",frequency:1000,type:"peaking"},{id:"eq-4000",valueId:"eq-value-4000",frequency:4000,type:"peaking"},{id:"eq-12000",valueId:"eq-value-12000",frequency:12000,type:"highshelf"}];
 const volumeSlider=document.getElementById("volume-slider"),volumeNumber=document.getElementById("volume-number");
-function updateMasterVolume(){const v=Math.max(0,Math.min(100,Number(volumeSlider?.value??85)))/100;try{audioPlayer.volume=v;}catch(e){}if(masterGain&&audioContext&&!IS_IOS) masterGain.gain.setTargetAtTime(v,audioContext.currentTime,.025);if(volumeNumber) volumeNumber.textContent=Math.round(v*100)+"%";}
-function createAudioGraph(){if(IS_IOS){document.getElementById("eq-status-badge").textContent="MODO iPHONE · DIRECTO";return false;}if(audioGraphReady) return true;if(graphFailed) return false;try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx) throw new Error("No Web Audio");audioContext=new AudioCtx();sourceNode=audioContext.createMediaElementSource(audioPlayer);let prev=sourceNode;filters=EQ_BANDS.map(b=>{const f=audioContext.createBiquadFilter();f.type=b.type;f.frequency.value=b.frequency;f.Q.value=1;f.gain.value=0;prev.connect(f);prev=f;return f;});masterGain=audioContext.createGain();masterGain.gain.value=Number(volumeSlider?.value??85)/100;prev.connect(masterGain);masterGain.connect(audioContext.destination);audioGraphReady=true;updateAllEQDisplays();updateMasterVolume();document.getElementById("eq-status-badge").textContent="5 BANDAS · ACTIVO";return true;}catch(e){graphFailed=true;document.getElementById("eq-status-badge").textContent="MODO DIRECTO";return false;}}
-function updateEQBand(i){const band=EQ_BANDS[i],slider=document.getElementById(band.id),display=document.getElementById(band.valueId);if(!slider) return;const val=Number(slider.value);if(filters[i]&&audioContext&&!IS_IOS) filters[i].gain.setTargetAtTime(val,audioContext.currentTime,.015);if(display) display.textContent=(val>0?"+":"")+val+" dB";}
-function updateAllEQDisplays(){EQ_BANDS.forEach((b,i)=>{const s=document.getElementById(b.id);if(s){updateEQBand(i);if(!s.dataset.bound){s.addEventListener("input",()=>updateEQBand(i));s.dataset.bound="1";}}});}
-function resetEQ(){EQ_BANDS.forEach((b,i)=>{const s=document.getElementById(b.id);if(s)s.value=0;updateEQBand(i);});}
+function updateMasterVolume(){let v=Math.max(0,Math.min(100,Number(volumeSlider?volumeSlider.value:85)))/100;try{audioPlayer.volume=v;}catch(e){}if(volumeNumber) volumeNumber.textContent=Math.round(v*100)+"%";}
+function createAudioGraph(){ return false; }
+function updateEQBand(i){let band=EQ_BANDS[i],slider=document.getElementById(band.id),display=document.getElementById(band.valueId);if(!slider) return;let val=Number(slider.value);if(display) display.textContent=(val>0?"+":"")+val+" dB";}
+function updateAllEQDisplays(){EQ_BANDS.forEach(function(b,i){let s=document.getElementById(b.id);if(s){updateEQBand(i);if(!s.dataset.bound){s.addEventListener("input",function(){updateEQBand(i);});s.dataset.bound="1";}}});}
+function resetEQ(){EQ_BANDS.forEach(function(b,i){let s=document.getElementById(b.id);if(s)s.value=0;updateEQBand(i);});}
 updateAllEQDisplays();document.getElementById("eq-reset").addEventListener("click",resetEQ);
-if(IS_IOS){const badge=document.getElementById("eq-status-badge");if(badge)badge.textContent="MODO iPHONE · DIRECTO";}
 async function startStream(){
   if(!audioPlayer.paused){keepStreamPlaying=true;userPausedStream=false;return;}
   keepStreamPlaying=true;userPausedStream=false;resumeAttempts=0;
   statusMessage.textContent="Conectando con Tropical Flow Radio Cristiana…";setSignal("connecting","CONECTANDO");
   try{
-    if(!IS_IOS){const graphOK=createAudioGraph();if(graphOK&&audioContext.state==="suspended") await audioContext.resume();}
-    // ARREGLO RAPIDO: si el src ya esta puesto, NO recargarlo. Solo play.
     if(!audioPlayer.src){audioPlayer.src=STREAM_URL;audioPlayer.load();}
     await audioPlayer.play();statusMessage.textContent="¡Estás escuchando Tropical Flow Radio Cristiana!";setSignal("active","EN VIVO");setPlayingUI(true);updateStationInfo();
   }catch(err){
-    // Si falla, un solo reintento rapido con cache-buster
     try{audioPlayer.src=STREAM_URL+"?t="+Date.now();audioPlayer.load();await audioPlayer.play();statusMessage.textContent="¡Estás escuchando Tropical Flow Radio Cristiana!";setSignal("active","EN VIVO");setPlayingUI(true);return;}catch(e2){}
     keepStreamPlaying=false;statusMessage.textContent="No se pudo conectar. Pulsa ▶ otra vez.";setSignal("error","DESCONECTADO");setPlayingUI(false);
   }
 }
 function stopStream(){userPausedStream=true;keepStreamPlaying=false;if(resumeTimer){clearTimeout(resumeTimer);resumeTimer=null;}audioPlayer.pause();setPlayingUI(false);statusMessage.textContent="Reproducción detenida. Pulsa ▶ para escuchar.";setSignal("","OFFLINE");}
-masterButton.addEventListener("click",()=>audioPlayer.paused?startStream():stopStream());
-audioPlayer.addEventListener("playing",()=>{keepStreamPlaying=true;userPausedStream=false;resumeAttempts=0;setSignal("active","EN VIVO");setPlayingUI(true);statusMessage.textContent="¡Tropical Flow Radio Cristiana está en el aire!";});
-async function tryResumeAfterInterruption(){if(!keepStreamPlaying||userPausedStream||!audioPlayer.paused||!audioPlayer.src||audioPlayer.ended) return;if(resumeAttempts>=2) return;resumeAttempts++;try{if(audioContext&&audioContext.state==="suspended"&&!IS_IOS) await audioContext.resume();await audioPlayer.play();}catch(e){setSignal("connecting","TOCA ▶ PARA REANUDAR");statusMessage.textContent="El dispositivo interrumpió el audio. Pulsa ▶ para continuar.";}}
-audioPlayer.addEventListener("pause",()=>{if(!audioPlayer.ended)setPlayingUI(false);if(keepStreamPlaying&&!userPausedStream){if(resumeTimer)clearTimeout(resumeTimer);resumeTimer=setTimeout(tryResumeAfterInterruption,900);}});
-audioPlayer.addEventListener("ended",()=>{keepStreamPlaying=false;setPlayingUI(false);});
-audioPlayer.addEventListener("waiting",()=>{setSignal("connecting","CONECTANDO");statusMessage.textContent="Conectando con la señal…";});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&keepStreamPlaying&&audioPlayer.paused){if(resumeTimer)clearTimeout(resumeTimer);resumeTimer=setTimeout(tryResumeAfterInterruption,350);}});
-window.addEventListener("pageshow",()=>{if(keepStreamPlaying&&audioPlayer.paused)setTimeout(tryResumeAfterInterruption,350);});
+masterButton.addEventListener("click",function(){audioPlayer.paused?startStream():stopStream();});
+audioPlayer.addEventListener("playing",function(){keepStreamPlaying=true;userPausedStream=false;resumeAttempts=0;setSignal("active","EN VIVO");setPlayingUI(true);statusMessage.textContent="¡Tropical Flow Radio Cristiana está en el aire!";});
+async function tryResumeAfterInterruption(){if(!keepStreamPlaying||userPausedStream||!audioPlayer.paused||!audioPlayer.src||audioPlayer.ended) return;if(resumeAttempts>=2) return;resumeAttempts++;try{await audioPlayer.play();}catch(e){setSignal("connecting","TOCA ▶ PARA REANUDAR");statusMessage.textContent="El dispositivo interrumpió el audio. Pulsa ▶ para continuar.";}}
+audioPlayer.addEventListener("pause",function(){if(!audioPlayer.ended)setPlayingUI(false);if(keepStreamPlaying&&!userPausedStream){if(resumeTimer)clearTimeout(resumeTimer);resumeTimer=setTimeout(tryResumeAfterInterruption,900);}});
+audioPlayer.addEventListener("ended",function(){keepStreamPlaying=false;setPlayingUI(false);});
+audioPlayer.addEventListener("waiting",function(){setSignal("connecting","CONECTANDO");statusMessage.textContent="Conectando con la señal…";});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&keepStreamPlaying&&audioPlayer.paused){if(resumeTimer)clearTimeout(resumeTimer);resumeTimer=setTimeout(tryResumeAfterInterruption,350);}});
+window.addEventListener("pageshow",function(){if(keepStreamPlaying&&audioPlayer.paused)setTimeout(tryResumeAfterInterruption,350);});
 audioPlayer.volume=.85;if(volumeSlider){volumeSlider.addEventListener("input",updateMasterVolume);volumeSlider.addEventListener("change",updateMasterVolume);}updateMasterVolume();
 const REQUEST_WHATSAPP_NUMBER="19393142657";
-async function shareRadio(){const shareUrl=window.location.href;const shareText="🙏🎧 Escucha Tropical Flow Radio Cristiana — Alaba, Adora y Escucha desde Puerto Rico 🇵🇷";if(navigator.share){try{await navigator.share({title:"Tropical Flow Radio Cristiana",text:shareText,url:shareUrl});return;}catch(e){}}const whatsappUrl=`https://wa.me/${REQUEST_WHATSAPP_NUMBER}?text=${encodeURIComponent(shareText+"\n"+shareUrl)}`;window.open(whatsappUrl,"_blank");}
-function requestSong(){const shareUrl=window.location.href;const songNow=currentSongText?`\n\n🎵 Sonando ahora: ${currentSongText}`:"";const message=`🙏 Hola Tropical Flow Radio Cristiana 🌴📻\n\nQuiero solicitar una canción.${songNow}\n\nCanción: __________________\nArtista: __________________\n\n🙏 Tropical Flow Radio Cristiana 🇵🇷\n${shareUrl}`;const whatsappUrl=`https://wa.me/${REQUEST_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;window.open(whatsappUrl,"_blank");}
+async function shareRadio(){let shareUrl=window.location.href;let shareText="🙏🎧 Escucha Tropical Flow Radio Cristiana — Alaba, Adora y Escucha desde Puerto Rico 🇵🇷";if(navigator.share){try{await navigator.share({title:"Tropical Flow Radio Cristiana",text:shareText,url:shareUrl});return;}catch(e){}}let whatsappUrl="https://wa.me/"+REQUEST_WHATSAPP_NUMBER+"?text="+encodeURIComponent(shareText+"\n"+shareUrl);window.open(whatsappUrl,"_blank");}
+function requestSong(){let shareUrl=window.location.href;let songNow=currentSongText?"\n\n🎵 Sonando ahora: "+currentSongText:"";let message="🙏 Hola Tropical Flow Radio Cristiana 🌴📻\n\nQuiero solicitar una canción."+songNow+"\n\nCanción: __________________\nArtista: __________________\n\n🙏 Tropical Flow Radio Cristiana 🇵🇷\n"+shareUrl;let whatsappUrl="https://wa.me/"+REQUEST_WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);window.open(whatsappUrl,"_blank");}
 document.getElementById("share-button").addEventListener("click",shareRadio);
 document.getElementById("request-button").addEventListener("click",requestSong);
 const cinemaIntro=document.getElementById("cinema-intro");
@@ -311,22 +306,21 @@ const act2=document.getElementById("cinema-act-2");
 const act3=document.getElementById("cinema-act-3");
 const reelNumber=document.getElementById("reel-number");
 let sequenceStarted=false,curtainsOpened=false,cinemaTimers=[];
-function playCinemaTone(type){try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx) return;const ctx=new Ctx(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.connect(gain);gain.connect(ctx.destination);const now=ctx.currentTime;if(type==="beep"){osc.type="sine";osc.frequency.setValueAtTime(1000,now);gain.gain.setValueAtTime(0.12,now);gain.gain.exponentialRampToValueAtTime(0.001,now+0.12);osc.start(now);osc.stop(now+0.13);}else if(type==="boom"){osc.type="sawtooth";osc.frequency.setValueAtTime(65,now);osc.frequency.exponentialRampToValueAtTime(140,now+1.4);gain.gain.setValueAtTime(0.01,now);gain.gain.linearRampToValueAtTime(0.18,now+0.6);gain.gain.exponentialRampToValueAtTime(0.001,now+1.8);osc.start(now);osc.stop(now+1.85);}}catch(e){}}
-function showCinemaAct(el){[act1,act2,act3].forEach(a=>a.classList.remove("active"));if(el)el.classList.add("active");}
+function playCinemaTone(type){try{let Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx) return;let ctx=new Ctx(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.connect(gain);gain.connect(ctx.destination);let now=ctx.currentTime;if(type==="beep"){osc.type="sine";osc.frequency.setValueAtTime(1000,now);gain.gain.setValueAtTime(0.12,now);gain.gain.exponentialRampToValueAtTime(0.001,now+0.12);osc.start(now);osc.stop(now+0.13);}else if(type==="boom"){osc.type="sawtooth";osc.frequency.setValueAtTime(65,now);osc.frequency.exponentialRampToValueAtTime(140,now+1.4);gain.gain.setValueAtTime(0.01,now);gain.gain.linearRampToValueAtTime(0.18,now+0.6);gain.gain.exponentialRampToValueAtTime(0.001,now+1.8);osc.start(now);osc.stop(now+1.85);}}catch(e){}}
+function showCinemaAct(el){[act1,act2,act3].forEach(function(a){a.classList.remove("active");});if(el)el.classList.add("active");}
 const tfTunnelOverlay=document.getElementById("tf-tunnel-overlay");
 let tfTunnelStarted=false;let tfTunnelTimers=[];
-function startTFTunnelSequence(autoPlayAudio){if(tfTunnelStarted||!tfTunnelOverlay) return;tfTunnelStarted=true;tfTunnelTimers.forEach(t=>clearTimeout(t));tfTunnelTimers=[];tfTunnelOverlay.style.display="";tfTunnelOverlay.classList.add("active");tfTunnelTimers.push(setTimeout(()=>{tfTunnelOverlay.classList.add("portal-open");},800));tfTunnelTimers.push(setTimeout(()=>{tfTunnelOverlay.classList.add("exit");},1500));tfTunnelTimers.push(setTimeout(()=>{tfTunnelOverlay.classList.remove("active","portal-open","exit");tfTunnelOverlay.style.display="none";document.body.classList.add("tf-player-revealed");if(autoPlayAudio)startStream();},2100));}
-function openCurtainsAndPlay(autoPlayAudio){if(curtainsOpened) return;curtainsOpened=true;cinemaTimers.forEach(t=>clearTimeout(t));if(skipCinemaBtn) skipCinemaBtn.style.display="none";cinemaIntro.classList.add("curtains-open");setTimeout(()=>{cinemaIntro.style.display="none";startTFTunnelSequence(autoPlayAudio);},1000);}
-function startCinemaShow(){if(sequenceStarted) return;sequenceStarted=true;cinemaWelcome.style.display="none";cinemaIntro.classList.add("lights-dimmed");playCinemaTone("boom");showCinemaAct(act1);cinemaTimers.push(setTimeout(()=>{showCinemaAct(act2);reelNumber.textContent="3";playCinemaTone("beep");},800));cinemaTimers.push(setTimeout(()=>{reelNumber.textContent="2";playCinemaTone("beep");},1300));cinemaTimers.push(setTimeout(()=>{reelNumber.textContent="1";playCinemaTone("beep");},1800));cinemaTimers.push(setTimeout(()=>{showCinemaAct(act3);playCinemaTone("boom");},2200));cinemaTimers.push(setTimeout(()=>{openCurtainsAndPlay(true);},2600));}
+function startTFTunnelSequence(autoPlayAudio){if(tfTunnelStarted||!tfTunnelOverlay) return;tfTunnelStarted=true;tfTunnelTimers.forEach(function(t){clearTimeout(t);});tfTunnelTimers=[];tfTunnelOverlay.style.display="";tfTunnelOverlay.classList.add("active");tfTunnelTimers.push(setTimeout(function(){tfTunnelOverlay.classList.add("portal-open");},800));tfTunnelTimers.push(setTimeout(function(){tfTunnelOverlay.classList.add("exit");},1500));tfTunnelTimers.push(setTimeout(function(){tfTunnelOverlay.classList.remove("active","portal-open","exit");tfTunnelOverlay.style.display="none";document.body.classList.add("tf-player-revealed");if(autoPlayAudio)startStream();},2100));}
+function openCurtainsAndPlay(autoPlayAudio){if(curtainsOpened) return;curtainsOpened=true;cinemaTimers.forEach(function(t){clearTimeout(t);});if(skipCinemaBtn) skipCinemaBtn.style.display="none";cinemaIntro.classList.add("curtains-open");setTimeout(function(){cinemaIntro.style.display="none";startTFTunnelSequence(autoPlayAudio);},1000);}
+function startCinemaShow(){if(sequenceStarted) return;sequenceStarted=true;cinemaWelcome.style.display="none";cinemaIntro.classList.add("lights-dimmed");playCinemaTone("boom");showCinemaAct(act1);cinemaTimers.push(setTimeout(function(){showCinemaAct(act2);reelNumber.textContent="3";playCinemaTone("beep");},800));cinemaTimers.push(setTimeout(function(){reelNumber.textContent="2";playCinemaTone("beep");},1300));cinemaTimers.push(setTimeout(function(){reelNumber.textContent="1";playCinemaTone("beep");},1800));cinemaTimers.push(setTimeout(function(){showCinemaAct(act3);playCinemaTone("boom");},2200));cinemaTimers.push(setTimeout(function(){openCurtainsAndPlay(true);},2600));}
 cinemaEnterBtn.addEventListener("click",startCinemaShow);
-skipCinemaBtn.addEventListener("click",()=>openCurtainsAndPlay(true));
-window.addEventListener("beforeunload",()=>{clearInterval(flipTimer);clearInterval(metadataTimer);});
+skipCinemaBtn.addEventListener("click",function(){openCurtainsAndPlay(true);});
+window.addEventListener("beforeunload",function(){clearInterval(flipTimer);clearInterval(metadataTimer);});
 let deferredPrompt;
 const btnInstalar=document.getElementById('btnInstalar');
-window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;if(btnInstalar) btnInstalar.style.display='block';});
-if(btnInstalar){btnInstalar.addEventListener('click',async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;btnInstalar.style.display='none';}});}
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
-// PRE-CARGA RAPIDA: empieza a conectar el stream en silencio apenas abre, para que cuando le des PLAY ya este listo
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;if(btnInstalar) btnInstalar.style.display='block';});
+if(btnInstalar){btnInstalar.addEventListener('click',async function(){if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;btnInstalar.style.display='none';}});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 try{audioPlayer.load();}catch(e){}
 </script>
 </body>
