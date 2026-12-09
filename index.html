@@ -2,75 +2,64 @@
 <html lang="es">
 <head>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ff2d92">
-<link rel="apple-touch-icon" href="tropical-flow.jpg">
+<meta name="theme-color" content="#090014">
+<link rel="apple-touch-icon" href="Tropical_Flow_Cristiana.jpg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#090014">
 <title>Tropical Flow Radio Cristiana - Pro Player</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%;width:100%;overflow-x:hidden}
 body{background:#05020d;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:12px;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:#fff}
 .cinema-intro-overlay{position:fixed;inset:0;z-index:9999;background:#04010a;display:flex;justify-content:center;align-items:center;overflow:hidden;user-select:none}
-.curtain-panel{position:absolute;top:0;bottom:0;width:51%;z-index:2;background:repeating-linear-gradient(90deg,#1a0312 0px,#4a0728 18px,#240417 36px,#5c0a33 54px,#14020d 72px);box-shadow:inset 0 0 90px rgba(0,0,0,.92);transition:transform 1.8s cubic-bezier(.77,0,.175,1)}
-.curtain-left{left:0;border-right:3px solid #d4af37;box-shadow:10px 0 40px rgba(0,0,0,.95),inset 0 0 80px rgba(0,0,0,.9)}
-.curtain-right{right:0;border-left:3px solid #d4af37;box-shadow:-10px 0 40px rgba(0,0,0,.95),inset 0 0 80px rgba(0,0,0,.9)}
-.cinema-valance{position:absolute;top:0;left:0;right:0;height:36px;z-index:5;background:linear-gradient(180deg,#2b0518 0%,#12020a 100%);border-bottom:3px solid #f59e0b;box-shadow:0 8px 30px rgba(0,0,0,.95),0 0 20px rgba(245,158,11,.4);transition:transform 1.4s ease,opacity 1.2s ease}
+.curtain-panel{position:absolute;top:0;bottom:0;width:51%;z-index:2;background:repeating-linear-gradient(90deg,#1a0312 0px,#4a0728 18px,#240417 36px,#5c0a33 54px,#14020d 72px);box-shadow:inset 0 0 90px rgba(0,0,0,.92);transition:transform 1s cubic-bezier(.77,0,.175,1)}
+.curtain-left{left:0;border-right:3px solid #d4af37}
+.curtain-right{right:0;border-left:3px solid #d4af37}
+.cinema-valance{position:absolute;top:0;left:0;right:0;height:36px;z-index:5;background:linear-gradient(180deg,#2b0518 0%,#12020a 100%);border-bottom:3px solid #f59e0b;transition:transform .8s ease,opacity .8s ease}
 .cinema-intro-overlay.curtains-open .curtain-left{transform:translateX(-102%)}
 .cinema-intro-overlay.curtains-open .curtain-right{transform:translateX(102%)}
 .cinema-intro-overlay.curtains-open .cinema-valance{transform:translateY(-100%);opacity:0}
 .cinema-intro-overlay.curtains-open{pointer-events:none}
-.projector-beam{position:absolute;top:-10%;left:50%;transform:translateX(-50%);width:140vw;height:120vh;z-index:3;background:conic-gradient(from 162deg at 50% 0%,transparent 0deg,rgba(255,248,220,.06) 10deg,rgba(56,189,248,.16) 18deg,rgba(255,248,220,.06) 26deg,transparent 36deg);pointer-events:none;opacity:0;animation:beamFlicker 5s infinite alternate;transition:opacity .8s ease}
+.projector-beam{position:absolute;top:-10%;left:50%;transform:translateX(-50%);width:140vw;height:120vh;z-index:3;background:conic-gradient(from 162deg at 50% 0%,transparent 0deg,rgba(255,248,220,.06) 10deg,rgba(56,189,248,.16) 18deg,rgba(255,248,220,.06) 26deg,transparent 36deg);pointer-events:none;opacity:0;transition:opacity .8s ease}
 .cinema-intro-overlay.lights-dimmed .projector-beam{opacity:1}
-@keyframes beamFlicker{0%,100%{opacity:.85}50%{opacity:1}52%{opacity:.72}54%{opacity:.95}}
-.cinema-stage{position:relative;z-index:6;width:100%;max-width:780px;padding:24px;text-align:center;transition:opacity .7s ease,transform .7s ease}
+.cinema-stage{position:relative;z-index:6;width:100%;max-width:780px;padding:24px;text-align:center;transition:opacity .5s ease,transform .5s ease}
 .cinema-intro-overlay.curtains-open .cinema-stage{opacity:0;transform:scale(1.12)}
-.ticket-card{background:linear-gradient(145deg,rgba(25,8,45,.92),rgba(10,3,20,.96));border:2px solid #f59e0b;border-radius:24px;padding:30px 22px;box-shadow:0 0 50px rgba(245,158,11,.28),inset 0 0 30px rgba(168,85,247,.2);animation:cinemaFadeUp .9s ease-out}
-@keyframes cinemaFadeUp{0%{opacity:0;transform:translateY(25px) scale(.92)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.ticket-card{background:linear-gradient(145deg,rgba(25,8,45,.92),rgba(10,3,20,.96));border:2px solid #f59e0b;border-radius:24px;padding:30px 22px;box-shadow:0 0 50px rgba(245,158,11,.28),inset 0 0 30px rgba(168,85,247,.2)}
 .vip-badge{display:inline-block;padding:5px 16px;border-radius:99px;background:linear-gradient(90deg,#b45309,#f59e0b,#b45309);color:#090214;font-size:11px;font-weight:900;letter-spacing:3px;margin-bottom:14px}
-.cinema-main-title{margin:0;font-size:clamp(28px,6vw,58px);font-weight:900;letter-spacing:2px;line-height:1.05;color:#fff;text-shadow:0 0 25px rgba(245,158,11,.7),0 0 50px rgba(236,72,153,.5)}
+.cinema-main-title{margin:0;font-size:clamp(28px,6vw,58px);font-weight:900;letter-spacing:2px;line-height:1.05;color:#fff}
 .cinema-main-title span{display:block;background:linear-gradient(90deg,#fde68a,#f59e0b,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:clamp(22px,4.5vw,44px);margin-top:6px}
 .cinema-sub{color:#e9d5ff;font-size:clamp(12px,1.6vw,15px);letter-spacing:2px;margin:14px 0 26px}
-.cinema-enter-btn{padding:16px 38px;font-size:clamp(13px,1.7vw,16px);font-weight:900;letter-spacing:2.5px;color:#090214;background:linear-gradient(135deg,#fde047,#f59e0b,#ec4899);border:2px solid #fff;border-radius:50px;cursor:pointer;box-shadow:0 0 30px rgba(245,158,11,.75),0 0 60px rgba(236,72,153,.45);transition:transform .25s ease}
-.cinema-enter-btn:hover{transform:scale(1.06)}
+.cinema-enter-btn{padding:16px 38px;font-size:clamp(13px,1.7vw,16px);font-weight:900;letter-spacing:2.5px;color:#090214;background:linear-gradient(135deg,#fde047,#f59e0b,#ec4899);border:2px solid #fff;border-radius:50px;cursor:pointer;box-shadow:0 0 30px rgba(245,158,11,.75)}
 .cinema-act{display:none;flex-direction:column;align-items:center;justify-content:center}
-.cinema-act.active{display:flex;animation:actZoomIn .65s cubic-bezier(.16,1,.3,1) forwards}
-@keyframes actZoomIn{0%{opacity:0;transform:scale(.85)}100%{opacity:1;transform:scale(1)}}
-.policy-icons{display:flex;gap:22px;font-size:34px;margin-bottom:14px;filter:drop-shadow(0 0 12px rgba(56,189,248,.8))}
+.cinema-act.active{display:flex}
+.policy-icons{display:flex;gap:22px;font-size:34px;margin-bottom:14px}
 .policy-title{font-size:clamp(18px,3.5vw,30px);font-weight:900;letter-spacing:3px;color:#fde047;text-transform:uppercase;margin:0 0 8px}
 .policy-desc{font-size:clamp(12px,1.8vw,16px);color:#cbd5e1;letter-spacing:1.5px;margin:0}
-.reel-circle{position:relative;width:150px;height:150px;border-radius:50%;border:4px solid rgba(253,224,71,.85);box-shadow:0 0 35px rgba(245,158,11,.6),inset 0 0 25px rgba(245,158,11,.4);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(30,15,50,.9),rgba(5,2,13,.95))}
-.reel-circle::before,.reel-circle::after{content:"";position:absolute;background:rgba(253,224,71,.4)}
-.reel-circle::before{width:100%;height:2px;top:50%;left:0}
-.reel-circle::after{width:2px;height:100%;left:50%;top:0}
+.reel-circle{position:relative;width:150px;height:150px;border-radius:50%;border:4px solid rgba(253,224,71,.85);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(30,15,50,.9),rgba(5,2,13,.95))}
 .reel-sweep{position:absolute;inset:6px;border-radius:50%;border:3px dashed #38bdf8;animation:reelSpin 1s linear infinite}
 @keyframes reelSpin{to{transform:rotate(360deg)}}
-.reel-number{position:relative;z-index:2;font-size:74px;font-weight:900;color:#fff;text-shadow:0 0 25px #fde047}
+.reel-number{position:relative;z-index:2;font-size:74px;font-weight:900;color:#fff}
 .reel-caption{margin-top:16px;font-size:12px;font-weight:800;letter-spacing:4px;color:#38bdf8}
 .feature-kicker{font-size:clamp(12px,2vw,16px);font-weight:900;letter-spacing:6px;color:#38bdf8;margin-bottom:10px}
 .feature-banner{font-size:clamp(26px,5.5vw,54px);font-weight:900;letter-spacing:3px;text-transform:uppercase;background:linear-gradient(90deg,#fff,#fde047,#f59e0b,#ec4899,#fff);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:goldShine 2s linear infinite}
 @keyframes goldShine{to{background-position:200% center}}
 .skip-cinema-btn{position:fixed;bottom:22px;right:22px;z-index:10000;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.3);color:#cbd5e1;font-size:11px;font-weight:800;letter-spacing:1.5px;padding:8px 16px;border-radius:20px;cursor:pointer}
-.skip-cinema-btn:hover{background:rgba(245,158,11,.25);color:#fff;border-color:#f59e0b}
 .space-universe{position:fixed;inset:0;z-index:0;background:radial-gradient(circle at 50% 25%,#260b4d 0%,#0d041c 48%,#030108 100%);overflow:hidden;pointer-events:none}
-.space-stars-layer{position:absolute;inset:-100px;background-image:radial-gradient(2.5px 2.5px at 10% 20%,#fff,transparent),radial-gradient(3px 3px at 30% 70%,#38bdf8,transparent),radial-gradient(2.5px 2.5px at 50% 15%,#fff,transparent),radial-gradient(3px 3px at 70% 80%,#ec4899,transparent),radial-gradient(2.5px 2.5px at 88% 30%,#fff,transparent),radial-gradient(3px 3px at 22% 48%,#c084fc,transparent),radial-gradient(2px 2px at 64% 52%,#fff,transparent),radial-gradient(3px 3px at 92% 85%,#38bdf8,transparent);background-size:420px 420px;animation:starsTwinkle 3.5s ease-in-out infinite alternate,starsDrift 45s linear infinite}
-.space-stars-big{position:absolute;inset:-120px;background-image:radial-gradient(4px 4px at 16% 32%,#fff 30%,rgba(56,189,248,.6) 60%,transparent 100%),radial-gradient(5px 5px at 78% 22%,#fff 30%,rgba(236,72,153,.7) 60%,transparent 100%),radial-gradient(4.5px 4.5px at 84% 72%,#fff 30%,rgba(168,85,247,.7) 60%,transparent 100%),radial-gradient(4px 4px at 24% 82%,#fff 30%,rgba(56,189,248,.6) 60%,transparent 100%),radial-gradient(5px 5px at 62% 14%,#fff 30%,rgba(255,255,255,.5) 60%,transparent 100%);background-size:550px 550px;filter:drop-shadow(0 0 6px #fff);animation:bigStarsPulse 2.4s ease-in-out infinite alternate,starsDrift 30s linear infinite reverse}
-@keyframes starsTwinkle{0%{opacity:.4}100%{opacity:1}}
-@keyframes bigStarsPulse{0%{opacity:.5;transform:scale(.96)}100%{opacity:1;transform:scale(1.04)}}
+.space-stars-layer{position:absolute;inset:-100px;background-image:radial-gradient(2.5px 2.5px at 10% 20%,#fff,transparent),radial-gradient(3px 3px at 30% 70%,#38bdf8,transparent),radial-gradient(2.5px 2.5px at 50% 15%,#fff,transparent),radial-gradient(3px 3px at 70% 80%,#ec4899,transparent),radial-gradient(2.5px 2.5px at 88% 30%,#fff,transparent);background-size:420px 420px;animation:starsDrift 45s linear infinite}
+.space-stars-big{position:absolute;inset:-120px;background-image:radial-gradient(4px 4px at 16% 32%,#fff 30%,rgba(56,189,248,.6) 60%,transparent 100%),radial-gradient(5px 5px at 78% 22%,#fff 30%,rgba(236,72,153,.7) 60%,transparent 100%);background-size:550px 550px;animation:starsDrift 30s linear infinite reverse}
 @keyframes starsDrift{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-120px,-120px,0)}}
-.cyber-player-container{position:relative;z-index:2;width:100%;max-width:460px;background:linear-gradient(155deg,rgba(24,9,48,.94),rgba(7,3,18,.97));border:1.5px solid rgba(168,85,247,.55);border-radius:28px;padding:18px;box-shadow:0 0 50px rgba(168,85,247,.25),inset 0 0 30px rgba(56,189,248,.08)}
+.cyber-player-container{position:relative;z-index:2;width:100%;max-width:460px;background:linear-gradient(155deg,rgba(24,9,48,.94),rgba(7,3,18,.97));border:1.5px solid rgba(168,85,247,.55);border-radius:28px;padding:18px;box-shadow:0 0 50px rgba(168,85,247,.25)}
 .top-status-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding:8px 12px;background:rgba(0,0,0,.45);border-radius:14px;border:1px solid rgba(168,85,247,.25)}
 .clock-title{display:block;font-size:8px;font-weight:800;letter-spacing:1.5px;color:#c4b5fd}
-.clock-num{font-size:13px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+.clock-num{font-size:13px;font-weight:900;color:#fff}
 .badge-live{display:flex;align-items:center;gap:7px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15)}
-.dot-signal{width:9px;height:9px;border-radius:50%;background:#6b7280;transition:all .3s ease}
+.dot-signal{width:9px;height:9px;border-radius:50%;background:#6b7280}
 .dot-signal.active{background:#10b981;box-shadow:0 0 12px #10b981;animation:pulseSignal 1.4s infinite}
 .dot-signal.connecting{background:#f59e0b;box-shadow:0 0 10px #f59e0b}
 .dot-signal.error{background:#ef4444;box-shadow:0 0 10px #ef4444}
 @keyframes pulseSignal{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
 .text-signal{font-size:10px;font-weight:900;letter-spacing:1.2px;color:#fff}
-.flip-screen-container{position:relative;width:100%;height:215px;perspective:1000px;margin-bottom:13px;border-radius:18px;overflow:hidden;border:1.5px solid rgba(236,72,153,.45);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.flip-screen-container{position:relative;width:100%;height:215px;perspective:1000px;margin-bottom:13px;border-radius:18px;overflow:hidden;border:1.5px solid rgba(236,72,153,.45)}
 .flip-card{position:relative;width:100%;height:100%;transition:transform .85s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
 .flip-card.is-flipped{transform:rotateY(180deg)}
 .flip-face{position:absolute;inset:0;backface-visibility:hidden;background:#090214}
@@ -78,31 +67,25 @@ body{background:#05020d;min-height:100vh;display:flex;justify-content:center;ali
 .brand-logo{width:100%;height:100%;object-fit:cover;display:block}
 .logo-caption{position:absolute;bottom:0;left:0;right:0;padding:6px 10px;background:linear-gradient(transparent,rgba(0,0,0,.92));font-size:10px;font-weight:900;letter-spacing:1px;text-align:center;color:#fde047}
 .nav-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.left-arrow{left:8px}
-.right-arrow{right:8px}
+.left-arrow{left:8px}.right-arrow{right:8px}
 .song-metadata-box{background:linear-gradient(90deg,rgba(236,72,153,.14),rgba(56,189,248,.14));border:1px solid rgba(236,72,153,.38);border-radius:14px;padding:10px 12px;margin-bottom:12px;text-align:center}
 .song-title-label{font-size:9px;font-weight:900;letter-spacing:1.5px;color:#f472b6;margin-bottom:4px}
 .song-now-playing{font-size:13px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.song-now-playing.playing{color:#fde047;text-shadow:0 0 12px rgba(253,224,71,.4)}
+.song-now-playing.playing{color:#fde047}
 .stats-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
 .stat-box{background:rgba(0,0,0,.45);border:1px solid rgba(56,189,248,.28);border-radius:13px;padding:8px 10px;text-align:center}
 .stat-label{display:block;font-size:8.5px;font-weight:800;letter-spacing:1px;color:#38bdf8;margin-bottom:3px}
 .stat-value{font-size:12px;font-weight:900;color:#fff}
 .wave-equalizer{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:28px;margin-bottom:12px;padding:0 10px}
-.wave-bar{flex:1;height:5px;border-radius:4px;background:linear-gradient(180deg,#38bdf8,#ec4899);opacity:.35;transition:height .2s ease}
+.wave-bar{flex:1;height:5px;border-radius:4px;background:linear-gradient(180deg,#38bdf8,#ec4899);opacity:.35}
 .wave-equalizer.playing .wave-bar{opacity:1;animation:waveDance .75s ease-in-out infinite alternate}
-.wave-equalizer.playing .wave-bar:nth-child(odd){animation-duration:.55s}
-.wave-equalizer.playing .wave-bar:nth-child(3n){animation-duration:.9s}
 @keyframes waveDance{0%{height:5px}100%{height:26px}}
 .control-center{text-align:center;margin-bottom:13px}
-.cyber-play-btn{width:76px;height:76px;border-radius:50%;border:2.5px solid #fff;background:linear-gradient(135deg,#ec4899,#8b5cf6,#38bdf8);color:#fff;font-size:28px;cursor:pointer;box-shadow:0 0 28px rgba(236,72,153,.65),0 0 50px rgba(56,189,248,.35);display:inline-flex;align-items:center;justify-content:center;transition:transform .2s ease}
-.cyber-play-btn:hover{transform:scale(1.06)}
+.cyber-play-btn{width:76px;height:76px;border-radius:50%;border:2.5px solid #fff;background:linear-gradient(135deg,#ec4899,#8b5cf6,#38bdf8);color:#fff;font-size:28px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .status-msg{margin-top:8px;font-size:11px;font-weight:700;color:#cbd5e1}
 .volume-section{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.4);border:1px solid rgba(168,85,247,.25);border-radius:14px;padding:9px 12px;margin-bottom:13px}
-.volume-icon{font-size:16px}
-.volume-slider{flex:1;accent-color:#ec4899;cursor:pointer}
-.volume-number{font-size:11px;font-weight:900;color:#e9d5ff;min-width:34px;text-align:right}
-.real-eq-panel{position:relative;z-index:2;background:linear-gradient(145deg,rgba(20,8,40,.95),rgba(5,3,15,.95));border:1px solid rgba(168,85,247,.45);border-radius:17px;padding:12px 10px;margin-bottom:14px;box-shadow:inset 0 0 15px rgba(168,85,247,.08)}
+.volume-icon{font-size:16px}.volume-slider{flex:1;accent-color:#ec4899;cursor:pointer}.volume-number{font-size:11px;font-weight:900;color:#e9d5ff;min-width:34px;text-align:right}
+.real-eq-panel{background:linear-gradient(145deg,rgba(20,8,40,.95),rgba(5,3,15,.95));border:1px solid rgba(168,85,247,.45);border-radius:17px;padding:12px 10px;margin-bottom:14px}
 .real-eq-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
 .real-eq-title{color:#e9d5ff;font-size:10px;font-weight:900;letter-spacing:1px}
 .real-eq-badge{color:#10b981;font-size:8px;font-weight:900;border:1px solid rgba(16,185,129,.35);border-radius:20px;padding:3px 7px;background:rgba(16,185,129,.08)}
@@ -116,53 +99,35 @@ body{background:#05020d;min-height:100vh;display:flex;justify-content:center;ali
 .eq-reset-row{display:flex;justify-content:space-between;align-items:center;margin-top:9px;padding-top:7px;border-top:1px solid rgba(255,255,255,.06)}
 .eq-description{font-size:9px;color:#9ca3af}
 .eq-reset-btn{background:rgba(168,85,247,.2);border:1px solid rgba(168,85,247,.45);color:#e9d5ff;font-size:9px;font-weight:800;padding:4px 10px;border-radius:12px;cursor:pointer}
-.history-box{position:relative;z-index:2;background:rgba(0,0,0,.42);border:1px solid rgba(168,85,247,.25);border-radius:15px;padding:10px 12px;margin-bottom:13px}
+.history-box{background:rgba(0,0,0,.42);border:1px solid rgba(168,85,247,.25);border-radius:15px;padding:10px 12px;margin-bottom:13px}
 .history-title{display:block;font-size:9px;font-weight:900;color:#a855f7;letter-spacing:1px;margin-bottom:6px}
 .history-list{margin:0;padding-left:16px;font-size:11px;color:#d1d5db;line-height:1.45}
-.history-list li{margin-bottom:3px}
-.action-buttons{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.action-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .action-btn{padding:11px 10px;border-radius:14px;border:1px solid rgba(168,85,247,.45);background:rgba(168,85,247,.15);color:#e9d5ff;font-size:11px;font-weight:800;cursor:pointer}
 .action-btn.whatsapp{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.45);color:#a7f3d0}
-@media (max-width:420px){body{padding:8px}.cyber-player-container{padding:14px;border-radius:22px}.flip-screen-container{height:auto;aspect-ratio:16 / 9}.logo-caption{font-size:9px}.cyber-play-btn{width:68px;height:68px;font-size:24px}.eq-band-name{font-size:7px}.eq-slider{width:68px}.eq-slider-wrap{height:74px}}
+@media (max-width:480px){body{padding:0 !important;margin:0 !important}.cyber-player-container{width:100% !important;max-width:100% !important;margin:0 !important;border-radius:0 !important;padding:12px 10px !important;border-left:none !important;border-right:none !important}.flip-screen-container{height:auto !important;aspect-ratio:16 / 9 !important}}
 @media (min-width:900px){body{height:100vh;overflow:hidden;display:flex;justify-content:center;align-items:center}.cyber-player-container{transform:scale(0.84,0.63);transform-origin:center center;margin:0 auto}}
-.tf-tunnel-overlay{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 55%,#17245c 0%,#09051f 42%,#020108 100%);perspective:1000px}
+.tf-tunnel-overlay{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 55%,#17245c 0%,#09051f 42%,#020108 100%)}
 .tf-tunnel-overlay.active{display:flex;opacity:1}
-.tf-tunnel-overlay .tf-tunnel{position:absolute;width:100vmax;height:100vmax;left:50%;top:50%;transform:translate(-50%,-50%) rotateX(12deg);transform-style:preserve-3d}
-.tf-tunnel-overlay .tf-ring{position:absolute;left:50%;top:50%;width:35%;height:35%;border:3px solid rgba(56,189,248,.8);border-radius:50%;box-shadow:0 0 18px #38bdf8,inset 0 0 18px #38bdf8,0 0 45px rgba(168,85,247,.8);transform:translate(-50%,-50%) scale(.12);opacity:0}
-.tf-tunnel-overlay.active .tf-ring{animation:tfRingTravel 3.5s linear infinite}
-.tf-tunnel-overlay .tf-ring:nth-child(2){border-color:#a855f7;animation-delay:.7s}
-.tf-tunnel-overlay .tf-ring:nth-child(3){border-color:#38bdf8;animation-delay:1.4s}
-.tf-tunnel-overlay .tf-ring:nth-child(4){border-color:#c084fc;animation-delay:2.1s}
+.tf-tunnel-overlay .tf-tunnel{position:absolute;width:100vmax;height:100vmax;left:50%;top:50%;transform:translate(-50%,-50%) rotateX(12deg)}
+.tf-tunnel-overlay .tf-ring{position:absolute;left:50%;top:50%;width:35%;height:35%;border:3px solid rgba(56,189,248,.8);border-radius:50%;transform:translate(-50%,-50%) scale(.12);opacity:0}
+.tf-tunnel-overlay.active .tf-ring{animation:tfRingTravel 1.2s linear infinite}
 @keyframes tfRingTravel{0%{transform:translate(-50%,-50%) scale(.08);opacity:0}12%{opacity:.9}100%{transform:translate(-50%,-50%) scale(5.5);opacity:0}}
-.tf-tunnel-overlay .tf-light{position:absolute;width:2px;height:65vh;top:50%;left:50%;transform-origin:center;background:linear-gradient(transparent,#38bdf8,#fff,transparent);box-shadow:0 0 14px #38bdf8;opacity:0}
-.tf-tunnel-overlay.active .tf-light{animation:tfLightRush 1.1s linear infinite}
-.tf-tunnel-overlay .tf-light:nth-child(5){transform:translate(-50%,-50%) rotate(25deg)}
-.tf-tunnel-overlay .tf-light:nth-child(6){transform:translate(-50%,-50%) rotate(85deg);animation-delay:.25s}
-.tf-tunnel-overlay .tf-light:nth-child(7){transform:translate(-50%,-50%) rotate(145deg);animation-delay:.5s}
-.tf-tunnel-overlay .tf-light:nth-child(8){transform:translate(-50%,-50%) rotate(205deg);animation-delay:.75s}
-.tf-tunnel-overlay .tf-light:nth-child(9){transform:translate(-50%,-50%) rotate(265deg);animation-delay:.4s}
-.tf-tunnel-overlay .tf-light:nth-child(10){transform:translate(-50%,-50%) rotate(325deg);animation-delay:.65s}
-@keyframes tfLightRush{0%{opacity:0;height:15vh}35%{opacity:.9}100%{opacity:0;height:95vh}}
-.tf-tunnel-overlay .tf-portal{position:absolute;left:50%;top:50%;width:min(48vw,48vh);aspect-ratio:1;border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.05);border:8px solid #a855f7;background:radial-gradient(circle,rgba(56,189,248,.35),rgba(88,28,135,.2) 55%,transparent 70%);box-shadow:0 0 25px #38bdf8,0 0 65px #a855f7,0 0 130px rgba(56,189,248,.8),inset 0 0 35px #c084fc}
-.tf-tunnel-overlay.portal-open .tf-portal{animation:tfPortalOpen 2s cubic-bezier(.2,.8,.2,1) forwards}
+.tf-tunnel-overlay .tf-portal{position:absolute;left:50%;top:50%;width:min(48vw,48vh);aspect-ratio:1;border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.05);border:8px solid #a855f7;background:radial-gradient(circle,rgba(56,189,248,.35),rgba(88,28,135,.2) 55%,transparent 70%)}
+.tf-tunnel-overlay.portal-open .tf-portal{animation:tfPortalOpen .8s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes tfPortalOpen{0%{opacity:0;transform:translate(-50%,-50%) scale(.05)}45%{opacity:1}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-.tf-tunnel-overlay.exit{animation:tfPortalFlash .9s ease-in forwards}
-@keyframes tfPortalFlash{0%{filter:brightness(1);opacity:1}45%{filter:brightness(3);opacity:1}100%{filter:brightness(5);opacity:0}}
-body.tf-player-revealed .cyber-player-container{animation:tfPlayerArrival 1.35s ease-out both}
-@keyframes tfPlayerArrival{0%{opacity:0;filter:brightness(2.5) blur(12px)}65%{opacity:1;filter:brightness(1.5) blur(2px)}100%{opacity:1;filter:brightness(1) blur(0)}}
-.tf-satellite{position:absolute;top:16%;left:10%;width:150px;text-align:center;animation:floatSat 6s ease-in-out infinite alternate}
-.tf-sat-label{font-size:9px;font-weight:900;color:#38bdf8;letter-spacing:1px}
-.tf-nasa{position:absolute;bottom:14%;right:8%;width:180px;text-align:center;animation:floatSat 7s ease-in-out infinite alternate-reverse}
-.tf-nasa-name{font-size:9px;font-weight:900;color:#fde047;letter-spacing:1px}
-@keyframes floatSat{0%{transform:translateY(-10px)}100%{transform:translateY(10px)}}
+.tf-tunnel-overlay.exit{animation:tfPortalFlash .5s ease-in forwards}
+@keyframes tfPortalFlash{0%{filter:brightness(1);opacity:1}100%{filter:brightness(5);opacity:0}}
+body.tf-player-revealed .cyber-player-container{animation:tfPlayerArrival .8s ease-out both}
+@keyframes tfPlayerArrival{0%{opacity:0}100%{opacity:1}}
+.tf-satellite{position:absolute;top:16%;left:10%;width:150px;text-align:center}
+.tf-sat-label{font-size:9px;font-weight:900;color:#38bdf8}
+.tf-nasa{position:absolute;bottom:14%;right:8%;width:180px;text-align:center}
+.tf-nasa-name{font-size:9px;font-weight:900;color:#fde047}
 </style>
 </head>
 <body>
-<div class="space-universe">
-  <div class="space-stars-layer"></div>
-  <div class="space-stars-big"></div>
-</div>
-
+<div class="space-universe"><div class="space-stars-layer"></div><div class="space-stars-big"></div></div>
 <div class="cinema-intro-overlay" id="cinema-intro">
   <div class="cinema-valance"></div>
   <div class="curtain-panel curtain-left"></div>
@@ -191,43 +156,12 @@ body.tf-player-revealed .cyber-player-container{animation:tfPlayerArrival 1.35s 
   </div>
   <button type="button" class="skip-cinema-btn" id="skip-cinema-btn">SALTAR INTRO ⏭</button>
 </div>
-
 <div class="tf-tunnel-overlay" id="tf-tunnel-overlay" aria-hidden="true">
-  <div class="tf-tunnel">
-    <div class="tf-ring"></div><div class="tf-ring"></div><div class="tf-ring"></div><div class="tf-ring"></div>
-    <div class="tf-light"></div><div class="tf-light"></div><div class="tf-light"></div><div class="tf-light"></div><div class="tf-light"></div><div class="tf-light"></div>
-  </div>
+  <div class="tf-tunnel"><div class="tf-ring"></div><div class="tf-ring"></div><div class="tf-ring"></div><div class="tf-ring"></div></div>
   <div class="tf-portal"></div>
-  <div class="tf-satellite">
-    <svg viewBox="0 0 220 120" xmlns="http://w3.org">
-      <rect x="5" y="45" width="55" height="30" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2"/>
-      <rect x="160" y="45" width="55" height="30" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2"/>
-      <rect x="70" y="30" width="80" height="60" rx="10" fill="#e2e8f0" stroke="#fff" stroke-width="2"/>
-      <rect x="80" y="38" width="60" height="30" rx="2" fill="white"/>
-      <rect x="80" y="38" width="60" height="6" fill="#ef3340"/>
-      <rect x="80" y="50" width="60" height="6" fill="#ef3340"/>
-      <rect x="80" y="62" width="60" height="6" fill="#ef3340"/>
-      <polygon points="80,38 105,53 80,68" fill="#0050a4"/>
-      <polygon points="88,53 90.5,49 94.5,49 91.5,46.5 92.5,42.5 88,45 83.5,42.5 84.5,46.5 81.5,49 85.5,49" fill="white"/>
-      <line x1="110" y1="30" x2="110" y2="12" stroke="#fff" stroke-width="2"/>
-      <circle cx="110" cy="10" r="5" fill="#f59e0b"/>
-    </svg>
-    <div class="tf-sat-label">🛰️ TROPICAL FLOW • SATELITE PR 🇵🇷</div>
-  </div>
-  <div class="tf-nasa">
-    <svg viewBox="0 0 260 110" xmlns="http://w3.org">
-      <ellipse cx="130" cy="55" rx="115" ry="18" fill="#e2e8f0" stroke="#fff" stroke-width="2"/>
-      <polygon points="20,55 45,35 45,75" fill="#ef4444"/>
-      <polygon points="240,55 215,35 215,75" fill="#1e3a8a"/>
-      <ellipse cx="130" cy="42" rx="40" ry="16" fill="#38bdf8" stroke="white" stroke-width="1.5" opacity=".9"/>
-      <rect x="95" y="62" width="70" height="12" rx="6" fill="#0f172a"/>
-      <circle cx="105" cy="68" r="3" fill="#f59e0b"/><circle cx="130" cy="68" r="3" fill="#10b981"/><circle cx="155" cy="68" r="3" fill="#ec4899"/>
-      <text x="130" y="92" text-anchor="middle" font-size="10" font-weight="900" fill="white" font-family="Arial">NASA • USA</text>
-    </svg>
-    <div class="tf-nasa-name">🚀 TROPICAL FLOW RADIO CRISTIANA • NASA</div>
-  </div>
+  <div class="tf-satellite"><div class="tf-sat-label">🛰️ TROPICAL FLOW • SATELITE PR 🇵🇷</div></div>
+  <div class="tf-nasa"><div class="tf-nasa-name">🚀 TROPICAL FLOW RADIO CRISTIANA • NASA</div></div>
 </div>
-
 <div class="cyber-player-container">
   <button id="btnInstalar" style="display:block; width:100%; padding:14px; background:#ff2d92; color:white; border:none; border-radius:12px; font-weight:bold; font-size:16px; margin-bottom:14px; cursor:pointer; position:relative; z-index:2;">📲 INSTALAR APP - TROPICAL FLOW CRISTIANA</button>
   <div class="top-status-bar">
@@ -250,9 +184,7 @@ body.tf-player-revealed .cyber-player-container{animation:tfPlayerArrival 1.35s 
     <div class="stat-box"><span class="stat-label">👥 AUDIENCIA EN VIVO</span><span class="stat-value" id="listener-count">Conectando...</span></div>
     <div class="stat-box"><span class="stat-label">📡 CALIDAD DE SEÑAL</span><span class="stat-value" id="quality-status">HD STEREO</span></div>
   </div>
-  <div class="wave-equalizer" id="player-eq">
-    <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
-  </div>
+  <div class="wave-equalizer" id="player-eq"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
   <div class="control-center">
     <button class="cyber-play-btn" id="master-btn" aria-label="Reproducir o Pausar"><span id="icon-svg">▶</span></button>
     <div class="status-msg" id="status-message">Pulsa ▶ para escuchar en vivo</div>
@@ -263,7 +195,7 @@ body.tf-player-revealed .cyber-player-container{animation:tfPlayerArrival 1.35s 
     <span class="volume-number" id="volume-number">85%</span>
   </div>
   <div class="real-eq-panel">
-    <div class="real-eq-heading"><span class="real-eq-title">🎛️ ECUALIZADOR PRO</span><span class="real-eq-badge" id="eq-status-badge">5 BANDAS</span></div>
+    <div class="real-eq-heading"><span class="real-eq-title">🎛️ ECUALIZADOR PRO</span><span class="real-eq-badge" id="eq-status-badge">MODO DIRECTO • NO SE APAGA</span></div>
     <div class="eq-bands">
       <div class="eq-band"><span class="eq-band-name">BASS</span><span class="eq-band-frequency">60Hz</span><div class="eq-slider-wrap"><input type="range" class="eq-slider" id="eq-60" min="-12" max="12" value="0"></div><span class="eq-band-value" id="eq-value-60">0 dB</span></div>
       <div class="eq-band"><span class="eq-band-name">LOW</span><span class="eq-band-frequency">250Hz</span><div class="eq-slider-wrap"><input type="range" class="eq-slider" id="eq-250" min="-12" max="12" value="0"></div><span class="eq-band-value" id="eq-value-250">0 dB</span></div>
@@ -282,28 +214,20 @@ body.tf-player-revealed .cyber-player-container{animation:tfPlayerArrival 1.35s 
     <button class="action-btn whatsapp" id="request-button" type="button">💬 Pedir Canción</button>
   </div>
 </div>
-<audio id="core-audio" preload="auto" playsinline webkit-playsinline x-webkit-airplay="allow"></audio>
+<audio id="core-audio" src="https://radiostreaming.pro:8354/stream" preload="auto" playsinline webkit-playsinline x-webkit-airplay="allow"></audio>
 <script>
-function updateClock(){
-  const now=new Date();
-  document.getElementById("live-clock").textContent=now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
-}
+function updateClock(){const now=new Date();document.getElementById("live-clock").textContent=now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});}
 updateClock(); setInterval(updateClock,1000);
-
 const flipCard=document.getElementById("flip-card");
 let isFlipped=false;
 function toggleFlip(){isFlipped=!isFlipped;flipCard.classList.toggle("is-flipped",isFlipped);}
 let flipTimer=setInterval(toggleFlip,7000);
 document.getElementById("flip-prev").addEventListener("click",toggleFlip);
 document.getElementById("flip-next").addEventListener("click",toggleFlip);
-
-const SONIC_HOST="radiostreaming.pro";
-const SONIC_PORT="8354";
-const STREAM_URL=`https://${SONIC_HOST}:${SONIC_PORT}/stream`;
-const STATS_JSON_URL=`https://${SONIC_HOST}/cp/get_info.php?p=${SONIC_PORT}`;
-const ICECAST_STATUS_URL=`https://${SONIC_HOST}:${SONIC_PORT}/status-json.xsl`;
-const SHOUTCAST_STATS_URL=`https://${SONIC_HOST}:${SONIC_PORT}/stats?sid=1&json=1`;
-
+const STREAM_URL="https://radiostreaming.pro:8354/stream";
+const STATS_JSON_URL="https://radiostreaming.pro/cp/get_info.php?p=8354";
+const ICECAST_STATUS_URL="https://radiostreaming.pro:8354/status-json.xsl";
+const SHOUTCAST_STATS_URL="https://radiostreaming.pro:8354/stats?sid=1&json=1";
 const audioPlayer=document.getElementById("core-audio");
 const masterButton=document.getElementById("master-btn");
 const icon=document.getElementById("icon-svg");
@@ -316,210 +240,90 @@ const qualityStatus=document.getElementById("quality-status");
 const statusMessage=document.getElementById("status-message");
 const historyList=document.getElementById("history-list");
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-
 let currentSongText="";
 const songHistory=[];
+function addToHistory(song){if(!song||song==="Tropical Flow Radio Cristiana - En Vivo"||song==="Tropical Flow Radio Cristiana") return;if(songHistory[0]===song) return;songHistory.unshift(song);if(songHistory.length>5) songHistory.pop();if(historyList) historyList.innerHTML=songHistory.map(function(x){return "<li>"+x+"</li>";}).join("");}
+function setSignal(state,label){signalDot.classList.remove("active","connecting","error");if(state) signalDot.classList.add(state);signalText.textContent=label;}
+function setPlayingUI(playing){icon.textContent=playing?"Ⅱ":"▶";waveEq.classList.toggle("playing",playing);trackName.classList.toggle("playing",playing);}
 
-function addToHistory(song){
-  if(!song||song==="Tropical Flow Radio Cristiana - En Vivo"||song==="Tropical Flow Radio Cristiana") return;
-  if(songHistory[0]===song) return;
-  songHistory.unshift(song);
-  if(songHistory.length>5) songHistory.pop();
-  if(historyList) historyList.innerHTML=songHistory.map(item=>`<li>${item}</li>`).join("");
-}
-
-function setSignal(state,label){
-  signalDot.classList.remove("active","connecting","error");
-  if(state) signalDot.classList.add(state);
-  signalText.textContent=label;
-}
-
-function setPlayingUI(playing){
-  icon.textContent=playing?"Ⅱ":"▶";
-  waveEq.classList.toggle("playing",playing);
-  trackName.classList.toggle("playing",playing);
-}
-
-function firstValidNumber(...v){
-  for(const x of v){if(x!==undefined&&x!==null&&x!==""&&Number.isFinite(Number(x))) return Number(x);}
-  return null;
-}
-
-function parseIcecastData(data){
-  if(!data) return null;
-  if(data.contents){
-    try{ data = JSON.parse(data.contents); }catch(e){ return null; }
-  }
-  let src = data?.icestats?.source;
-  if(Array.isArray(src)) src = src.find(s=>s && (s.title || s.listeners!==undefined)) || src[0];
-  if(!src) return null;
-  const title = (src.title || src.server_name || "").trim();
-  if(!title || title==="Tropical Flow Radio Cristiana" || title==="Tropical Flow Radio Cristiana - En Vivo" || title.toLowerCase()==="unknown") {
-    if(src.listeners!==undefined) return { title:"", listeners: src.listeners, bitrate: src.bitrate, live:true, onlyListeners:true };
-    return null;
-  }
-  return { title: title, listeners: src.listeners, bitrate: src.bitrate, live:true };
-}
-
-async function fetchSonicStats(){
-  const icecastUrls=[
-    ICECAST_STATUS_URL,
-    "https://api.allorigins.win/raw?url="+encodeURIComponent(ICECAST_STATUS_URL),
-    "https://api.allorigins.win/get?url="+encodeURIComponent(ICECAST_STATUS_URL)
-  ];
-  for(const url of icecastUrls){
-    try{
-      const res=await fetch(url,{cache:"no-store"});
-      if(!res.ok) continue;
-      const data=await res.json();
-      const parsed=parseIcecastData(data);
-      if(parsed) return parsed;
-    }catch(e){}
-  }
-  const endpoints=[
-    STATS_JSON_URL+"&t="+Date.now(),
-    "https://api.allorigins.win/raw?url="+encodeURIComponent(STATS_JSON_URL+"&t="+Date.now()),
-    "https://api.allorigins.win/get?url="+encodeURIComponent(STATS_JSON_URL+"&t="+Date.now())
-  ];
-  for(const url of endpoints){
-    try{
-      const res=await fetch(url,{cache:"no-store"});
-      if(!res.ok) continue;
-      let data=await res.json();
-      if(data && data.contents){ try{ data=JSON.parse(data.contents); }catch(e){ continue; } }
-      if(data&&(data.title!==undefined||data.songtitle!==undefined||data.listeners!==undefined||data.currentlisteners!==undefined)) return data;
-    }catch(e){}
-  }
+/* ===== NO SE APAGA SOLO - WAKE LOCK + MEDIA SESSION ===== */
+let wakeLock=null;
+async function requestWakeLock(){try{if('wakeLock' in navigator&&!wakeLock){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',function(){wakeLock=null;});}}catch(e){}}
+async function releaseWakeLock(){try{if(wakeLock){await wakeLock.release();wakeLock=null;}}catch(e){}}
+function updateMediaSession(){
   try{
-    const res=await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(SHOUTCAST_STATS_URL+"&t="+Date.now()),{cache:"no-store"});
-    if(res.ok){
-      const d=await res.json();
-      if(d && (d.servertitle || d.songtitle || d.currentlisteners!==undefined)){
-        return { title: d.songtitle || d.servertitle, listeners: d.currentlisteners, bitrate: d.bitrate };
-      }
-    }
+    if(!('mediaSession' in navigator)) return;
+    navigator.mediaSession.metadata=new MediaMetadata({
+      title: currentSongText||"Tropical Flow Radio Cristiana",
+      artist:"Tropical Flow Radio Cristiana - En Vivo",
+      album:"Alaba, Adora y Escucha - Puerto Rico",
+      artwork:[{src:"Tropical_Flow_Cristiana.jpg",sizes:"512x512",type:"image/jpeg"}]
+    });
+    navigator.mediaSession.setActionHandler('play',function(){startStream();});
+    navigator.mediaSession.setActionHandler('pause',function(){stopStream();});
+    navigator.mediaSession.setActionHandler('stop',function(){stopStream();});
   }catch(e){}
+}
+updateMediaSession();
+
+function firstValidNumber(){for(let i=0;i<arguments.length;i++){let x=arguments[i];if(x!==undefined&&x!==null&&x!==""&&Number.isFinite(Number(x))) return Number(x);}return null;}
+function parseIcecastData(data){if(!data) return null;if(data.contents){try{data=JSON.parse(data.contents);}catch(e){return null;}}let src=data&&data.icestats&&data.icestats.source;if(Array.isArray(src)) src=src.find(function(s){return s&&(s.title||s.listeners!==undefined);})||src[0];if(!src) return null;let title=(src.title||src.server_name||"").trim();if(!title||title==="Tropical Flow Radio Cristiana"||title==="Tropical Flow Radio Cristiana - En Vivo"||title.toLowerCase()==="unknown"){if(src.listeners!==undefined) return {title:"",listeners:src.listeners,bitrate:src.bitrate,live:true,onlyListeners:true};return null;}return {title:title,listeners:src.listeners,bitrate:src.bitrate,live:true};}
+async function fetchSonicStats(){
+  let icecastUrls=[ICECAST_STATUS_URL,"https://api.allorigins.win/raw?url="+encodeURIComponent(ICECAST_STATUS_URL),"https://api.allorigins.win/get?url="+encodeURIComponent(ICECAST_STATUS_URL)];
+  for(let u of icecastUrls){try{let res=await fetch(u,{cache:"no-store"});if(!res.ok) continue;let data=await res.json();let parsed=parseIcecastData(data);if(parsed) return parsed;}catch(e){}}
+  let endpoints=[STATS_JSON_URL+"&t="+Date.now(),"https://api.allorigins.win/raw?url="+encodeURIComponent(STATS_JSON_URL+"&t="+Date.now()),"https://api.allorigins.win/get?url="+encodeURIComponent(STATS_JSON_URL+"&t="+Date.now())];
+  for(let u of endpoints){try{let res=await fetch(u,{cache:"no-store"});if(!res.ok) continue;let data=await res.json();if(data&&data.contents){try{data=JSON.parse(data.contents);}catch(e){continue;}}if(data&&(data.title!==undefined||data.songtitle!==undefined||data.listeners!==undefined||data.currentlisteners!==undefined)) return data;}catch(e){}}
+  try{let res=await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(SHOUTCAST_STATS_URL+"&t="+Date.now()),{cache:"no-store"});if(res.ok){let d=await res.json();if(d&&(d.servertitle||d.songtitle||d.currentlisteners!==undefined)){return {title:d.songtitle||d.servertitle,listeners:d.currentlisteners,bitrate:d.bitrate};}}}catch(e){}
   return null;
 }
-
-async function updateStationInfo(){
-  const stats=await fetchSonicStats();
-  if(!stats){
-    if(!currentSongText) trackName.textContent="Tropical Flow Radio Cristiana - En Vivo";
-    listenerCount.textContent="En línea";
-    return;
-  }
-  const newTitle=(stats.title||stats.songtitle||stats.servertitle||"").trim();
-  if(newTitle && newTitle!=="Tropical Flow Radio Cristiana" && newTitle!=="Tropical Flow Radio Cristiana - En Vivo"){
-    if(currentSongText && currentSongText!==newTitle) addToHistory(currentSongText);
-    currentSongText=newTitle;
-    trackName.textContent=newTitle;
-  } else if(!currentSongText && !stats.onlyListeners){
-    trackName.textContent="Tropical Flow Radio Cristiana - En Vivo";
-  }
-  const listeners=firstValidNumber(stats.listeners,stats.currentlisteners,stats.ulistener);
-  listenerCount.textContent=listeners!==null?`${listeners} oyente${listeners===1?"":"s"}`:"En línea";
-  if(stats.bitrate) qualityStatus.textContent=`${stats.bitrate} Kbps`;
-}
-
+async function updateStationInfo(){let stats=await fetchSonicStats();if(!stats){if(!currentSongText) trackName.textContent="Tropical Flow Radio Cristiana - En Vivo";listenerCount.textContent="En línea";return;}let newTitle=(stats.title||stats.songtitle||stats.servertitle||"").trim();if(newTitle&&newTitle!=="Tropical Flow Radio Cristiana"&&newTitle!=="Tropical Flow Radio Cristiana - En Vivo"){if(currentSongText&&currentSongText!==newTitle) addToHistory(currentSongText);currentSongText=newTitle;trackName.textContent=newTitle;updateMediaSession();}else if(!currentSongText&&!stats.onlyListeners){trackName.textContent="Tropical Flow Radio Cristiana - En Vivo";}let listeners=firstValidNumber(stats.listeners,stats.currentlisteners,stats.ulistener);listenerCount.textContent=listeners!==null?listeners+" oyente"+(listeners===1?"":"s"):"En línea";if(stats.bitrate) qualityStatus.textContent=stats.bitrate+" Kbps";}
 updateStationInfo();
 let metadataTimer=setInterval(updateStationInfo,8000);
-let audioContext=null,sourceNode=null,filters=[],masterGain=null,audioGraphReady=false,graphFailed=false;
+let audioContext=null,filters=[],masterGain=null,audioGraphReady=false,graphFailed=false;
 let keepStreamPlaying=false,userPausedStream=false,resumeTimer=null,resumeAttempts=0;
-const EQ_BANDS=[
-  {id:"eq-60",valueId:"eq-value-60",frequency:60,type:"lowshelf"},
-  {id:"eq-250",valueId:"eq-value-250",frequency:250,type:"peaking"},
-  {id:"eq-1000",valueId:"eq-value-1000",frequency:1000,type:"peaking"},
-  {id:"eq-4000",valueId:"eq-value-4000",frequency:4000,type:"peaking"},
-  {id:"eq-12000",valueId:"eq-value-12000",frequency:12000,type:"highshelf"}
-];
+const EQ_BANDS=[{id:"eq-60",valueId:"eq-value-60",frequency:60,type:"lowshelf"},{id:"eq-250",valueId:"eq-value-250",frequency:250,type:"peaking"},{id:"eq-1000",valueId:"eq-value-1000",frequency:1000,type:"peaking"},{id:"eq-4000",valueId:"eq-value-4000",frequency:4000,type:"peaking"},{id:"eq-12000",valueId:"eq-value-12000",frequency:12000,type:"highshelf"}];
 const volumeSlider=document.getElementById("volume-slider"),volumeNumber=document.getElementById("volume-number");
-
-function updateMasterVolume(){
-  const v=Math.max(0,Math.min(100,Number(volumeSlider?.value??85)))/100;
-  try{audioPlayer.volume=v;}catch(e){}
-  if(masterGain&&audioContext&&!IS_IOS) masterGain.gain.setTargetAtTime(v,audioContext.currentTime,.025);
-  if(volumeNumber) volumeNumber.textContent=Math.round(v*100)+"%";
-}
-
-function createAudioGraph(){
-  if(IS_IOS){document.getElementById("eq-status-badge").textContent="MODO iPHONE · DIRECTO";return false;}
-  if(audioGraphReady) return true; if(graphFailed) return false;
-  try{
-    const AudioCtx=window.AudioContext||window.webkitAudioContext; if(!AudioCtx) throw new Error("No Web Audio");
-    audioPlayer.crossOrigin="anonymous"; audioContext=new AudioCtx();
-    sourceNode=audioContext.createMediaElementSource(audioPlayer);
-    let prev=sourceNode;
-    filters=EQ_BANDS.map(b=>{const f=audioContext.createBiquadFilter();f.type=b.type;f.frequency.value=b.frequency;f.Q.value=1;f.gain.value=0;prev.connect(f);prev=f;return f;});
-    masterGain=audioContext.createGain(); masterGain.gain.value=Number(volumeSlider?.value??85)/100;
-    prev.connect(masterGain); masterGain.connect(audioContext.destination);
-    audioGraphReady=true; updateAllEQDisplays(); updateMasterVolume();
-    document.getElementById("eq-status-badge").textContent="5 BANDAS · ACTIVO"; return true;
-  }catch(e){graphFailed=true;document.getElementById("eq-status-badge").textContent="MODO DIRECTO";return false;}
-}
-
-function updateEQBand(i){
-  const band=EQ_BANDS[i],slider=document.getElementById(band.id),display=document.getElementById(band.valueId);
-  if(!slider) return; const val=Number(slider.value);
-  if(filters[i]&&audioContext&&!IS_IOS) filters[i].gain.setTargetAtTime(val,audioContext.currentTime,.015);
-  if(display) display.textContent=(val>0?"+":"")+val+" dB";
-}
-function updateAllEQDisplays(){EQ_BANDS.forEach((b,i)=>{const s=document.getElementById(b.id);if(s){updateEQBand(i);if(!s.dataset.bound){s.addEventListener("input",()=>updateEQBand(i));s.dataset.bound="1";}}});}
-function resetEQ(){EQ_BANDS.forEach((b,i)=>{const s=document.getElementById(b.id);if(s)s.value=0;updateEQBand(i);});}
-updateAllEQDisplays(); document.getElementById("eq-reset").addEventListener("click",resetEQ);
-if(IS_IOS){const badge=document.getElementById("eq-status-badge");if(badge)badge.textContent="MODO iPHONE · DIRECTO";}
-
+function updateMasterVolume(){let v=Math.max(0,Math.min(100,Number(volumeSlider?volumeSlider.value:85)))/100;try{audioPlayer.volume=v;}catch(e){}if(volumeNumber) volumeNumber.textContent=Math.round(v*100)+"%";}
+/* MODO DIRECTO - EQ apagado para que NO silencie */
+function createAudioGraph(){ return false; }
+function updateEQBand(i){let band=EQ_BANDS[i],slider=document.getElementById(band.id),display=document.getElementById(band.valueId);if(!slider) return;let val=Number(slider.value);if(display) display.textContent=(val>0?"+":"")+val+" dB";}
+function updateAllEQDisplays(){EQ_BANDS.forEach(function(b,i){let s=document.getElementById(b.id);if(s){updateEQBand(i);if(!s.dataset.bound){s.addEventListener("input",function(){updateEQBand(i);});s.dataset.bound="1";}}});}
+function resetEQ(){EQ_BANDS.forEach(function(b,i){let s=document.getElementById(b.id);if(s)s.value=0;updateEQBand(i);});}
+updateAllEQDisplays();document.getElementById("eq-reset").addEventListener("click",resetEQ);
 async function startStream(){
   if(!audioPlayer.paused){keepStreamPlaying=true;userPausedStream=false;return;}
   keepStreamPlaying=true;userPausedStream=false;resumeAttempts=0;
-  statusMessage.textContent="Conectando con Tropical Flow Radio Cristiana…"; setSignal("connecting","CONECTANDO");
+  statusMessage.textContent="Conectando con Tropical Flow Radio Cristiana…";setSignal("connecting","CONECTANDO");
   try{
-    if(!IS_IOS){
-      const graphOK=createAudioGraph(); if(graphOK&&audioContext.state==="suspended") await audioContext.resume();
-    }else{
-      audioPlayer.removeAttribute("crossorigin");
-    }
-    if(!audioPlayer.src||audioPlayer.src!==STREAM_URL){audioPlayer.src=STREAM_URL;audioPlayer.load();}
-    await audioPlayer.play(); statusMessage.textContent="¡Estás escuchando Tropical Flow Radio Cristiana!"; setSignal("active","EN VIVO"); setPlayingUI(true); updateStationInfo();
+    if(!audioPlayer.src){audioPlayer.src=STREAM_URL;audioPlayer.load();}
+    await audioPlayer.play();
+    await requestWakeLock();
+    try{if('mediaSession' in navigator) navigator.mediaSession.playbackState='playing';}catch(e){}
+    statusMessage.textContent="¡Estás escuchando Tropical Flow Radio Cristiana!";setSignal("active","EN VIVO");setPlayingUI(true);updateStationInfo();updateMediaSession();
   }catch(err){
-    if(!IS_IOS&&audioPlayer.crossOrigin){audioPlayer.removeAttribute("crossorigin");audioPlayer.src=STREAM_URL;audioPlayer.load();
-      try{await audioPlayer.play();document.getElementById("eq-status-badge").textContent="AUDIO DIRECTO";statusMessage.textContent="¡Estás escuchando Tropical Flow Radio Cristiana!";setSignal("active","EN VIVO");setPlayingUI(true);return;}catch(e2){}
-    }
-    keepStreamPlaying=false; statusMessage.textContent="No se pudo conectar. Verifica que la radio esté transmitiendo."; setSignal("error","DESCONECTADO"); setPlayingUI(false);
+    try{audioPlayer.src=STREAM_URL+"?t="+Date.now();audioPlayer.load();await audioPlayer.play();await requestWakeLock();statusMessage.textContent="¡Estás escuchando Tropical Flow Radio Cristiana!";setSignal("active","EN VIVO");setPlayingUI(true);return;}catch(e2){}
+    keepStreamPlaying=false;statusMessage.textContent="No se pudo conectar. Pulsa ▶ otra vez.";setSignal("error","DESCONECTADO");setPlayingUI(false);
   }
 }
-
-function stopStream(){userPausedStream=true;keepStreamPlaying=false;if(resumeTimer){clearTimeout(resumeTimer);resumeTimer=null;}audioPlayer.pause();setPlayingUI(false);statusMessage.textContent="Reproducción detenida. Pulsa ▶ para escuchar.";setSignal("","OFFLINE");}
-masterButton.addEventListener("click",()=>audioPlayer.paused?startStream():stopStream());
-audioPlayer.addEventListener("playing",()=>{keepStreamPlaying=true;userPausedStream=false;resumeAttempts=0;setSignal("active","EN VIVO");setPlayingUI(true);statusMessage.textContent="¡Tropical Flow Radio Cristiana está en el aire!";});
-async function tryResumeAfterInterruption(){
-  if(!keepStreamPlaying||userPausedStream||!audioPlayer.paused||!audioPlayer.src||audioPlayer.ended) return;
-  if(resumeAttempts>=2) return; resumeAttempts++;
-  try{if(audioContext&&audioContext.state==="suspended"&&!IS_IOS) await audioContext.resume(); await audioPlayer.play();}
-  catch(e){setSignal("connecting","TOCA ▶ PARA REANUDAR");statusMessage.textContent="El dispositivo interrumpió el audio. Pulsa ▶ para continuar.";}
-}
-audioPlayer.addEventListener("pause",()=>{if(!audioPlayer.ended)setPlayingUI(false);if(keepStreamPlaying&&!userPausedStream){if(resumeTimer)clearTimeout(resumeTimer);resumeTimer=setTimeout(tryResumeAfterInterruption,900);}});
-audioPlayer.addEventListener("ended",()=>{keepStreamPlaying=false;setPlayingUI(false);});
-audioPlayer.addEventListener("waiting",()=>{setSignal("connecting","CONECTANDO");statusMessage.textContent="Conectando con la señal…";});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&keepStreamPlaying&&audioPlayer.paused){if(resumeTimer)clearTimeout(resumeTimer);resumeTimer=setTimeout(tryResumeAfterInterruption,350);}});
-window.addEventListener("pageshow",()=>{if(keepStreamPlaying&&audioPlayer.paused)setTimeout(tryResumeAfterInterruption,350);});
-audioPlayer.volume=.85; if(volumeSlider){volumeSlider.addEventListener("input",updateMasterVolume);volumeSlider.addEventListener("change",updateMasterVolume);} updateMasterVolume();
-
+function stopStream(){userPausedStream=true;keepStreamPlaying=false;releaseWakeLock();try{if('mediaSession' in navigator) navigator.mediaSession.playbackState='paused';}catch(e){}if(resumeTimer){clearTimeout(resumeTimer);resumeTimer=null;}audioPlayer.pause();setPlayingUI(false);statusMessage.textContent="Reproducción detenida. Pulsa ▶ para escuchar.";setSignal("","OFFLINE");}
+masterButton.addEventListener("click",function(){audioPlayer.paused?startStream():stopStream();});
+audioPlayer.addEventListener("playing",function(){keepStreamPlaying=true;userPausedStream=false;resumeAttempts=0;requestWakeLock();setSignal("active","EN VIVO");setPlayingUI(true);statusMessage.textContent="¡Tropical Flow Radio Cristiana está en el aire!";});
+async function tryResumeAfterInterruption(){if(!keepStreamPlaying||userPausedStream||!audioPlayer.paused||!audioPlayer.src||audioPlayer.ended) return;if(resumeAttempts>=5) resumeAttempts=0;resumeAttempts++;try{await audioPlayer.play();await requestWakeLock();}catch(e){setSignal("connecting","TOCA ▶ PARA REANUDAR");statusMessage.textContent="Android intentó pausarlo. Pulsa ▶ para continuar.";}}
+/* NO PAUSAR cuando cambias de app - solo reanudar */
+audioPlayer.addEventListener("pause",function(){if(!audioPlayer.ended)setPlayingUI(false);if(keepStreamPlaying&&!userPausedStream){if(resumeTimer)clearTimeout(resumeTimer);resumeTimer=setTimeout(tryResumeAfterInterruption,700);}});
+audioPlayer.addEventListener("ended",function(){if(keepStreamPlaying&&!userPausedStream){audioPlayer.src=STREAM_URL+"?t="+Date.now();audioPlayer.load();audioPlayer.play().catch(function(){});}else{keepStreamPlaying=false;setPlayingUI(false);}});
+audioPlayer.addEventListener("waiting",function(){setSignal("connecting","CONECTANDO");statusMessage.textContent="Conectando con la señal…";});
+/* Si vuelves a la pestaña, pide Wake Lock otra vez y reanuda */
+document.addEventListener("visibilitychange",function(){if(!document.hidden){requestWakeLock();if(keepStreamPlaying&&audioPlayer.paused){if(resumeTimer)clearTimeout(resumeTimer);resumeTimer=setTimeout(tryResumeAfterInterruption,300);}}});
+window.addEventListener("pageshow",function(){requestWakeLock();if(keepStreamPlaying&&audioPlayer.paused)setTimeout(tryResumeAfterInterruption,300);});
+/* GUARDIAN - cada 10 segundos revisa si Android lo apagó y lo prende solo */
+setInterval(function(){if(keepStreamPlaying&&!userPausedStream&&audioPlayer.paused&&audioPlayer.src){audioPlayer.play().catch(function(){});}},10000);
+audioPlayer.volume=.85;if(volumeSlider){volumeSlider.addEventListener("input",updateMasterVolume);volumeSlider.addEventListener("change",updateMasterVolume);}updateMasterVolume();
 const REQUEST_WHATSAPP_NUMBER="19393142657";
-async function shareRadio(){
-  const shareUrl=window.location.href; const shareText="🙏🎧 Escucha Tropical Flow Radio Cristiana — Alaba, Adora y Escucha desde Puerto Rico 🇵🇷";
-  if(navigator.share){try{await navigator.share({title:"Tropical Flow Radio Cristiana",text:shareText,url:shareUrl});return;}catch(e){}}
-  const whatsappUrl=`https://wa.me/${REQUEST_WHATSAPP_NUMBER}?text=${encodeURIComponent(shareText+"\n"+shareUrl)}`; window.open(whatsappUrl,"_blank");
-}
-function requestSong(){
-  const shareUrl=window.location.href;
-  const songNow = currentSongText ? `\n\n🎵 Sonando ahora: ${currentSongText}` : "";
-  const message=`🙏 Hola Tropical Flow Radio Cristiana 🌴📻\n\nQuiero solicitar una canción.${songNow}\n\nCanción: __________________\nArtista: __________________\n\n🙏 Tropical Flow Radio Cristiana 🇵🇷\n${shareUrl}`;
-  const whatsappUrl=`https://wa.me/${REQUEST_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`; window.open(whatsappUrl,"_blank");
-}
+async function shareRadio(){let shareUrl=window.location.href;let shareText="🙏🎧 Escucha Tropical Flow Radio Cristiana — Alaba, Adora y Escucha desde Puerto Rico 🇵🇷";if(navigator.share){try{await navigator.share({title:"Tropical Flow Radio Cristiana",text:shareText,url:shareUrl});return;}catch(e){}}let whatsappUrl="https://wa.me/"+REQUEST_WHATSAPP_NUMBER+"?text="+encodeURIComponent(shareText+"\n"+shareUrl);window.open(whatsappUrl,"_blank");}
+function requestSong(){let shareUrl=window.location.href;let songNow=currentSongText?"\n\n🎵 Sonando ahora: "+currentSongText:"";let message="🙏 Hola Tropical Flow Radio Cristiana 🌴📻\n\nQuiero solicitar una canción."+songNow+"\n\nCanción: __________________\nArtista: __________________\n\n🙏 Tropical Flow Radio Cristiana 🇵🇷\n"+shareUrl;let whatsappUrl="https://wa.me/"+REQUEST_WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);window.open(whatsappUrl,"_blank");}
 document.getElementById("share-button").addEventListener("click",shareRadio);
 document.getElementById("request-button").addEventListener("click",requestSong);
-
 const cinemaIntro=document.getElementById("cinema-intro");
 const cinemaEnterBtn=document.getElementById("cinema-enter-btn");
 const skipCinemaBtn=document.getElementById("skip-cinema-btn");
@@ -529,66 +333,22 @@ const act2=document.getElementById("cinema-act-2");
 const act3=document.getElementById("cinema-act-3");
 const reelNumber=document.getElementById("reel-number");
 let sequenceStarted=false,curtainsOpened=false,cinemaTimers=[];
-
-function playCinemaTone(type){
-  try{
-    const Ctx=window.AudioContext||window.webkitAudioContext; if(!Ctx) return;
-    const ctx=new Ctx(),osc=ctx.createOscillator(),gain=ctx.createGain();
-    osc.connect(gain); gain.connect(ctx.destination); const now=ctx.currentTime;
-    if(type==="beep"){osc.type="sine";osc.frequency.setValueAtTime(1000,now);gain.gain.setValueAtTime(0.12,now);gain.gain.exponentialRampToValueAtTime(0.001,now+0.12);osc.start(now);osc.stop(now+0.13);}
-    else if(type==="boom"){osc.type="sawtooth";osc.frequency.setValueAtTime(65,now);osc.frequency.exponentialRampToValueAtTime(140,now+1.4);gain.gain.setValueAtTime(0.01,now);gain.gain.linearRampToValueAtTime(0.18,now+0.6);gain.gain.exponentialRampToValueAtTime(0.001,now+1.8);osc.start(now);osc.stop(now+1.85);}
-  }catch(e){}
-}
-function showCinemaAct(el){[act1,act2,act3].forEach(a=>a.classList.remove("active"));if(el)el.classList.add("active");}
+function playCinemaTone(type){try{let Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx) return;let ctx=new Ctx(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.connect(gain);gain.connect(ctx.destination);let now=ctx.currentTime;if(type==="beep"){osc.type="sine";osc.frequency.setValueAtTime(1000,now);gain.gain.setValueAtTime(0.12,now);gain.gain.exponentialRampToValueAtTime(0.001,now+0.12);osc.start(now);osc.stop(now+0.13);}else if(type==="boom"){osc.type="sawtooth";osc.frequency.setValueAtTime(65,now);osc.frequency.exponentialRampToValueAtTime(140,now+1.4);gain.gain.setValueAtTime(0.01,now);gain.gain.linearRampToValueAtTime(0.18,now+0.6);gain.gain.exponentialRampToValueAtTime(0.001,now+1.8);osc.start(now);osc.stop(now+1.85);}}catch(e){}}
+function showCinemaAct(el){[act1,act2,act3].forEach(function(a){a.classList.remove("active");});if(el)el.classList.add("active");}
 const tfTunnelOverlay=document.getElementById("tf-tunnel-overlay");
-let tfTunnelStarted=false; let tfTunnelTimers=[];
-function startTFTunnelSequence(autoPlayAudio){
-  if(tfTunnelStarted||!tfTunnelOverlay) return; tfTunnelStarted=true;
-  tfTunnelTimers.forEach(t=>clearTimeout(t)); tfTunnelTimers=[];
-  tfTunnelOverlay.style.display=""; tfTunnelOverlay.classList.add("active");
-  tfTunnelTimers.push(setTimeout(()=>{tfTunnelOverlay.classList.add("portal-open");},3200));
-  tfTunnelTimers.push(setTimeout(()=>{tfTunnelOverlay.classList.add("exit");},5100));
-  tfTunnelTimers.push(setTimeout(()=>{tfTunnelOverlay.classList.remove("active","portal-open","exit");tfTunnelOverlay.style.display="none";document.body.classList.add("tf-player-revealed");if(autoPlayAudio)startStream();},6100));
-}
-function openCurtainsAndPlay(autoPlayAudio){
-  if(curtainsOpened) return; curtainsOpened=true; cinemaTimers.forEach(t=>clearTimeout(t));
-  if(skipCinemaBtn) skipCinemaBtn.style.display="none";
-  cinemaIntro.classList.add("curtains-open");
-  setTimeout(()=>{cinemaIntro.style.display="none";startTFTunnelSequence(autoPlayAudio);},1850);
-}
-function startCinemaShow(){
-  if(sequenceStarted) return; sequenceStarted=true;
-  cinemaWelcome.style.display="none"; cinemaIntro.classList.add("lights-dimmed"); playCinemaTone("boom"); showCinemaAct(act1);
-  cinemaTimers.push(setTimeout(()=>{showCinemaAct(act2);reelNumber.textContent="3";playCinemaTone("beep");},2400));
-  cinemaTimers.push(setTimeout(()=>{reelNumber.textContent="2";playCinemaTone("beep");},3400));
-  cinemaTimers.push(setTimeout(()=>{reelNumber.textContent="1";playCinemaTone("beep");},4400));
-  cinemaTimers.push(setTimeout(()=>{showCinemaAct(act3);playCinemaTone("boom");},5400));
-  cinemaTimers.push(setTimeout(()=>{openCurtainsAndPlay(true);},6900));
-}
+let tfTunnelStarted=false;let tfTunnelTimers=[];
+function startTFTunnelSequence(autoPlayAudio){if(tfTunnelStarted||!tfTunnelOverlay) return;tfTunnelStarted=true;tfTunnelTimers.forEach(function(t){clearTimeout(t);});tfTunnelTimers=[];tfTunnelOverlay.style.display="";tfTunnelOverlay.classList.add("active");tfTunnelTimers.push(setTimeout(function(){tfTunnelOverlay.classList.add("portal-open");},800));tfTunnelTimers.push(setTimeout(function(){tfTunnelOverlay.classList.add("exit");},1500));tfTunnelTimers.push(setTimeout(function(){tfTunnelOverlay.classList.remove("active","portal-open","exit");tfTunnelOverlay.style.display="none";document.body.classList.add("tf-player-revealed");if(autoPlayAudio)startStream();},2100));}
+function openCurtainsAndPlay(autoPlayAudio){if(curtainsOpened) return;curtainsOpened=true;cinemaTimers.forEach(function(t){clearTimeout(t);});if(skipCinemaBtn) skipCinemaBtn.style.display="none";cinemaIntro.classList.add("curtains-open");setTimeout(function(){cinemaIntro.style.display="none";startTFTunnelSequence(autoPlayAudio);},1000);}
+function startCinemaShow(){if(sequenceStarted) return;sequenceStarted=true;cinemaWelcome.style.display="none";cinemaIntro.classList.add("lights-dimmed");playCinemaTone("boom");showCinemaAct(act1);cinemaTimers.push(setTimeout(function(){showCinemaAct(act2);reelNumber.textContent="3";playCinemaTone("beep");},800));cinemaTimers.push(setTimeout(function(){reelNumber.textContent="2";playCinemaTone("beep");},1300));cinemaTimers.push(setTimeout(function(){reelNumber.textContent="1";playCinemaTone("beep");},1800));cinemaTimers.push(setTimeout(function(){showCinemaAct(act3);playCinemaTone("boom");},2200));cinemaTimers.push(setTimeout(function(){openCurtainsAndPlay(true);},2600));}
 cinemaEnterBtn.addEventListener("click",startCinemaShow);
-skipCinemaBtn.addEventListener("click",()=>openCurtainsAndPlay(true));
-window.addEventListener("beforeunload",()=>{clearInterval(flipTimer);clearInterval(metadataTimer);});
-
+skipCinemaBtn.addEventListener("click",function(){openCurtainsAndPlay(true);});
+window.addEventListener("beforeunload",function(){clearInterval(flipTimer);clearInterval(metadataTimer);});
 let deferredPrompt;
 const btnInstalar=document.getElementById('btnInstalar');
-window.addEventListener('beforeinstallprompt',(e)=>{
-  e.preventDefault();
-  deferredPrompt=e;
-  if(btnInstalar) btnInstalar.style.display='block';
-});
-if(btnInstalar){
-  btnInstalar.addEventListener('click',async()=>{
-    if(deferredPrompt){
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt=null;
-      btnInstalar.style.display='none';
-    }
-  });
-}
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;if(btnInstalar) btnInstalar.style.display='block';});
+if(btnInstalar){btnInstalar.addEventListener('click',async function(){if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;btnInstalar.style.display='none';}});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+try{audioPlayer.load();}catch(e){}
 </script>
 </body>
 </html>
